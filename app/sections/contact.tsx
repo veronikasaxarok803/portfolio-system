@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { Fragment } from "react";
 import { SectionMarker } from "../components/SectionMarker";
 import { useLanguage } from "../i18n/LanguageProvider";
@@ -34,7 +35,19 @@ export default function Contact() {
             <Lines lines={t.contact.leadLines} />
           </p>
         </div>
-        <ContactForm />
+        <div className="flex flex-col gap-6">
+          <ContactForm />
+          <p className="font-body text-body">
+            {t.contact.otherBefore}
+            <Link
+              href="/contact"
+              className="underline outline-offset-2 hover:text-canvas focus-visible:outline-2 focus-visible:outline-ink"
+            >
+              {t.contact.otherLink}
+            </Link>
+            {t.contact.otherAfter}
+          </p>
+        </div>
       </div>
     </section>
   );

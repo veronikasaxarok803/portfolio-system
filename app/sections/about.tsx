@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { SectionMarker } from "../components/SectionMarker";
 
 import { useLanguage } from "../i18n/LanguageProvider";
@@ -18,6 +19,12 @@ export default function About() {
         <p className="max-w-170 font-body text-body text-line">
           {t.about.text}
         </p>
+        <Link
+          href="/about"
+          className="self-start font-body text-body text-canvas underline outline-offset-2 hover:text-line focus-visible:outline-2 focus-visible:outline-canvas"
+        >
+          {t.about.more}
+        </Link>
       </div>
     </section>
   );

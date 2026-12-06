@@ -28,7 +28,58 @@ const en = {
   about: {
     marker: "ABOUT",
     heading: "A bit about me",
-    text: "I'm a UI/UX designer. For the past year I've worked with Modisoft on SaaS products for store and fuel station chains. Managers use them to check supplier stock and process orders. There are 3 designers on our team. Before that, I freelanced on apps for gym trainers and for AI language learning. I work in Figma and Jira, and I also use Claude and ChatGPT. Mobile interfaces are what I enjoy most. I'm looking for a remote middle designer role at a product company.",
+    text: "I'm a UI/UX designer. For the past year I've worked with Modisoft on SaaS products for store and fuel station chains. Mobile interfaces are what I enjoy most.",
+    more: "More about me",
+  },
+  aboutPage: {
+    intro: {
+      marker: "ABOUT",
+      heading: "About me",
+      text: "I'm a UI/UX designer. I design interfaces for SaaS products: desktop screens and their mobile adaptations. I enjoy working with mobile devices most. In every task I look for ways to make things simpler to use, and I suggest new arrangements of elements on the screen. I'm now looking for a remote middle UI/UX designer role, most likely at a product company.",
+      portraitAlt: "Veronika Haran",
+      portraitName: "Veronika Haran",
+      portraitRole: "UI/UX designer",
+    },
+    experience: {
+      marker: "EXPERIENCE",
+      heading: "Experience",
+      text: "For the past year I've been a freelancer at Modisoft, designing SaaS for store and fuel station chains. In these products, managers check supplier stock, order what's missing and process orders. I fully designed one of the company's products (details under NDA). Before that, as a freelancer, also under NDA, I worked on an app for finding bugs in software, a mobile app for gym trainers, software for owners of CCTV cameras and an app for learning languages with AI.",
+    },
+    process: {
+      marker: "PROCESS",
+      heading: "How I work",
+      items: [
+        { title: "Approval", text: "I discuss the task with the manager and hand designs to the developer once the manager has approved it." },
+        { title: "Team", text: "I work in a team of three designers." },
+        { title: "Mobile adaptations", text: "I adapt desktop screens for mobile; I was the first on the team to start the foldable iPhone adaptation." },
+        { title: "Slots in Figma", text: "I introduced slots; previously every small difference meant a new component variant, now the component is fixed, and the order of elements and the data change without breaking it; designers use this all the time." },
+        { title: "Simpler screens", text: "I make things easier to use and suggest new arrangements of elements on the screen." },
+      ],
+    },
+    cta: {
+      marker: "CONTACT",
+      text: "I'm looking for a remote middle UI/UX designer role. Write to me if your team has one.",
+      button: "Write to me",
+    },
+  },
+  contactPage: {
+    intro: {
+      marker: "CONTACT",
+      heading: "Contact",
+      text: "Write to me about a role or just say hello.",
+    },
+    channels: {
+      marker: "CHANNELS",
+      copy: "Copy email",
+      copied: "Copied",
+      copyFailed: "Could not copy",
+      linkedin: "LinkedIn",
+      behance: "Behance",
+    },
+    form: {
+      marker: "FORM",
+      heading: "Or write here",
+    },
   },
   services: {
     marker: "SERVICES",
@@ -52,6 +103,9 @@ const en = {
     marker: "LET’S MAKE SOMETHING GOOD",
     headingLines: ["Your next idea.", "Our next project."],
     leadLines: ["Have something in mind? Tell me a little about it.", "Let’s find the right direction together."],
+    otherBefore: "Other ways to get in touch are on the “",
+    otherLink: "Contact",
+    otherAfter: "” page",
   },
   form: {
     name: "Name",
@@ -110,7 +164,58 @@ const uk: Dictionary = {
   about: {
     marker: "ПРО МЕНЕ",
     heading: "Трохи про мене",
-    text: "Я UI/UX-дизайнер. Останній рік працюю з Modisoft над SaaS-продуктами для мереж магазинів і АЗС. Менеджери в цих продуктах перевіряють залишки в постачальника й обробляють замовлення. У нашій команді 3 дизайнери. До цього на фрилансі робила застосунки для тренерів спортзалу та для вивчення мов зі ШІ. Працюю у Figma і Jira, також використовую Claude і ChatGPT. Найбільше люблю мобільні інтерфейси. Шукаю віддалену роботу middle-дизайнера в продуктовій компанії.",
+    text: "Я UI/UX-дизайнер. Останній рік працюю з Modisoft над SaaS-продуктами для мереж магазинів і АЗС. Найбільше люблю мобільні інтерфейси.",
+    more: "Більше про мене",
+  },
+  aboutPage: {
+    intro: {
+      marker: "ПРО МЕНЕ",
+      heading: "Про мене",
+      text: "Я UI/UX-дизайнерка. Проєктую інтерфейси для SaaS-продуктів: десктопні екрани та їхні мобільні адаптації. Найбільше люблю працювати з мобільними пристроями. У кожній задачі шукаю, як спростити користування, і пропоную нові розташування елементів на екрані. Зараз шукаю віддалену роботу middle UI/UX-дизайнерки, найімовірніше в продуктовій компанії.",
+      portraitAlt: "Вероніка Гаран",
+      portraitName: "Вероніка Гаран",
+      portraitRole: "UI/UX дизайнерка",
+    },
+    experience: {
+      marker: "ДОСВІД",
+      heading: "Досвід",
+      text: "Останній рік я фрилансерка в Modisoft: проєктую SaaS для мереж магазинів і АЗС. У цих продуктах менеджери перевіряють залишки в постачальника, замовляють те, чого бракує, й обробляють замовлення. Один продукт компанії я спроєктувала повністю (деталі під NDA). До цього на фрилансі, також під NDA, працювала над застосунком для пошуку помилок у ПЗ, мобільним застосунком для тренерів спортзалу, ПЗ для власників камер відеоспостереження та застосунком для вивчення мов зі ШІ.",
+    },
+    process: {
+      marker: "ПРОЦЕС",
+      heading: "Як я працюю",
+      items: [
+        { title: "Погодження", text: "Обговорюю задачу з менеджером і передаю макети розробнику, коли менеджер її підтвердив." },
+        { title: "Команда", text: "Працюю в команді з трьох дизайнерів." },
+        { title: "Мобільні адаптації", text: "Адаптую десктопні екрани під мобільні; першою в команді почала адаптацію під складний iPhone." },
+        { title: "Слоти у Figma", text: "Впровадила слоти; раніше на кожну невелику відмінність робили новий варіант компонента, тепер компонент фіксований, а порядок елементів і дані змінюються без його поломки; дизайнери користуються цим постійно." },
+        { title: "Простіші екрани", text: "Спрощую користування, пропоную нові розташування елементів на екрані." },
+      ],
+    },
+    cta: {
+      marker: "КОНТАКТИ",
+      text: "Шукаю віддалену роботу middle UI/UX-дизайнерки. Напишіть мені, якщо у вашій команді є така роль.",
+      button: "Написати мені",
+    },
+  },
+  contactPage: {
+    intro: {
+      marker: "КОНТАКТИ",
+      heading: "Контакти",
+      text: "Напишіть про вакансію або просто напишіть.",
+    },
+    channels: {
+      marker: "КАНАЛИ",
+      copy: "Скопіювати пошту",
+      copied: "Скопійовано",
+      copyFailed: "Не вдалося скопіювати",
+      linkedin: "LinkedIn",
+      behance: "Behance",
+    },
+    form: {
+      marker: "ФОРМА",
+      heading: "Або напишіть тут",
+    },
   },
   services: {
     marker: "ПОСЛУГИ",
@@ -134,6 +239,9 @@ const uk: Dictionary = {
     marker: "ЗРОБИМО ЩОСЬ ДОБРЕ",
     headingLines: ["Ваша ідея.", "Наш проєкт."],
     leadLines: ["Є щось на думці? Розкажіть трохи про це.", "Разом знайдемо правильний напрямок."],
+    otherBefore: "Інші способи зв'язку — на сторінці „",
+    otherLink: "Контакти",
+    otherAfter: "“",
   },
   form: {
     name: "Ім'я",
