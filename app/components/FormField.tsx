@@ -44,7 +44,7 @@ export function FormField({
   label,
   error = false,
   errorText,
-  errorPrefix = "Помилка:",
+  errorPrefix = "Error:",
   multiline = false,
   disabled = false,
   id,

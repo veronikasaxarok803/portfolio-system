@@ -12,9 +12,9 @@ const initialState: ContactState = {
   attempt: 0,
 };
 
-const SUCCESS_TEXT = "Повідомлення надіслано. Відповім на вашу пошту протягом одного робочого дня.";
+const SUCCESS_TEXT = "Message sent. I will reply to your email within one business day.";
 const FAILURE_TEXT =
-  "Повідомлення не надіслалося через збій на сайті. Спробуйте ще раз або напишіть мені на veronikamorozenko495@gmail.com.";
+  "The message was not sent because of a site error. Please try again or write to me at veronikamorozenko495@gmail.com.";
 
 const ids = {
   name: "contact-name",
@@ -79,7 +79,7 @@ export default function ContactForm() {
               className="flex flex-col gap-3 rounded-card border border-danger bg-surface p-4 outline-offset-2 focus-visible:outline-2 focus-visible:outline-ink"
             >
               <h2 id={ids.summaryTitle} className="font-display text-subheading text-ink">
-                Перевірте форму
+                Please check the form
               </h2>
               <ul className="flex flex-col gap-2 font-ui text-label">
                 {errorFields.map((field) => (
@@ -99,7 +99,7 @@ export default function ContactForm() {
           <FormField
             id={ids.name}
             name="name"
-            label="Ім'я"
+            label="Name"
             type="text"
             autoComplete="name"
             defaultValue={state.values.name}
@@ -109,7 +109,7 @@ export default function ContactForm() {
           <FormField
             id={ids.email}
             name="email"
-            label="Пошта"
+            label="Email"
             type="email"
             autoComplete="email"
             defaultValue={state.values.email}
@@ -120,7 +120,7 @@ export default function ContactForm() {
             <FormField
               id={ids.message}
               name="message"
-              label="Повідомлення"
+              label="Message"
               multiline
               defaultValue={state.values.message}
               aria-describedby={ids.hint}
@@ -129,24 +129,24 @@ export default function ContactForm() {
             />
             {!state.errors.message && (
               <p id={ids.hint} className="font-ui text-label text-ink-muted">
-                до 1000 символів
+                up to 1000 characters
               </p>
             )}
           </div>
 
           {/* Пастка для ботів: поза екраном, поза Tab, прихована від скрінрідерів. */}
           <div aria-hidden="true" className="sr-only">
-            <FormField name="x_check" label="Не заповнюйте це поле" type="text" tabIndex={-1} autoComplete="off" />
+            <FormField name="x_check" label="Do not fill in this field" type="text" tabIndex={-1} autoComplete="off" />
           </div>
 
           <div className="flex flex-col gap-3">
             <Button variant="secondary" size="lg" type="submit" disabled={isPending} className="w-full justify-between! border-ink">
-              <span>{isPending ? "Надсилаю…" : "Надіслати повідомлення"}</span>
+              <span>{isPending ? "Sending…" : "Send message"}</span>
               <span className="font-body text-arrow" aria-hidden="true">
                 ↗
               </span>
             </Button>
-            <p className="font-ui text-label text-ink-muted">Відповім протягом одного робочого дня.</p>
+            <p className="font-ui text-label text-ink-muted">I will reply within one business day.</p>
           </div>
         </form>
       )}

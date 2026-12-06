@@ -22,7 +22,7 @@ const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 // Назва пастки нейтральна й не схожа на поля контактів, щоб автозаповнення її не торкалося.
 const TRAP_FIELD = "x_check";
 
-const MAIL_FROM = "Портфоліо <onboarding@resend.dev>";
+const MAIL_FROM = "Portfolio <onboarding@resend.dev>";
 // Пошта акаунта Resend: у тестовому режимі (відправник onboarding@resend.dev) Resend пропускає листи лише на неї.
 const MAIL_TO = "veronikamorozenko495@gmail.com";
 
@@ -54,11 +54,11 @@ export async function submitContact(previous: ContactState, formData: FormData):
   const message = values.message.trim();
 
   const errors: ContactErrors = {};
-  if (name === "") errors.name = "Введіть ім'я";
-  if (email === "") errors.email = "Введіть пошту";
-  else if (!EMAIL_PATTERN.test(email)) errors.email = "Пошта має містити @ і домен, наприклад name@example.com";
-  if (message === "") errors.message = "Введіть повідомлення";
-  else if (message.length > MAX_MESSAGE_LENGTH) errors.message = "Повідомлення має бути до 1000 символів";
+  if (name === "") errors.name = "Enter your name";
+  if (email === "") errors.email = "Enter your email";
+  else if (!EMAIL_PATTERN.test(email)) errors.email = "Email must contain @ and a domain, for example name@example.com";
+  if (message === "") errors.message = "Enter a message";
+  else if (message.length > MAX_MESSAGE_LENGTH) errors.message = "Message must be up to 1000 characters";
 
   if (Object.keys(errors).length > 0) {
     return { status: "invalid", errors, values, attempt };
@@ -72,8 +72,8 @@ export async function submitContact(previous: ContactState, formData: FormData):
       to: MAIL_TO,
       replyTo: email,
       // Переноси рядків у темі прибираємо, щоб ім'я не могло підмінити заголовки.
-      subject: `Заявка з сайту від ${name.replace(/[\r\n]+/g, " ")}`,
-      text: `Ім'я: ${name}\nПошта: ${email}\n\nПовідомлення:\n${message}`,
+      subject: `New request from ${name.replace(/[\r\n]+/g, " ")}`,
+      text: [`Name: ${name}`, `Email: ${email}`, "", "Message:", message].join("\n"),
     });
     if (error) throw new Error(`${error.name}: ${error.message}`);
   } catch (error) {

@@ -54,7 +54,7 @@
 |---|---|---|
 | `Button` | `variant`: `primary`, `secondary`; `size`: `md`, `lg`; `disabled`, `disabledReason` | default, hover, focus, disabled |
 | `LinkButton` | як `Button` + `href`, `arrow` (↗) | default, hover, focus |
-| `FormField` | `label`, `error`, `errorText`, `errorPrefix` (прихований префікс, «Помилка:»), `multiline`, `id` (власний, помилка має `{id}-error`), `disabled`, будь-які props `<input>`, зокрема `autoComplete` | default, hover, focus, заповнене, помилка, disabled |
+| `FormField` | `label`, `error`, `errorText`, `errorPrefix` (прихований префікс, «Error:»), `multiline`, `id` (власний, помилка має `{id}-error`), `disabled`, будь-які props `<input>`, зокрема `autoComplete` | default, hover, focus, заповнене, помилка, disabled |
 | `Navigation` | `items`, `active`, `action`, `menuLabel`; ряд від 1024px (`lg:`), на вужчих (375, 768) кнопка-меню | пункт: default, hover, focus, активний |
 | `WorkCard` | `title`, `description`, `image`, `imageAlt`, `href`; вся картка — посилання | default, hover, focus |
 | `PortraitCard` | `image`, `imageAlt`, `name`, `role`, `priority` | не інтерактивна |
