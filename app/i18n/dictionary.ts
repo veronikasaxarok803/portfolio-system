@@ -4,6 +4,8 @@
  */
 const en = {
   title: "Veronika Haran — UI/UX Designer",
+  titleAbout: "About me — Veronika Haran",
+  titleContact: "Contact — Veronika Haran",
   nav: {
     ariaLabel: "Main",
     menu: "Menu",
@@ -141,6 +143,8 @@ export type Language = "en" | "uk";
 
 const uk: Dictionary = {
   title: "Вероніка Гаран — UI/UX дизайнерка",
+  titleAbout: "Про мене — Вероніка Гаран",
+  titleContact: "Контакти — Вероніка Гаран",
   nav: {
     ariaLabel: "Головна навігація",
     menu: "Меню",

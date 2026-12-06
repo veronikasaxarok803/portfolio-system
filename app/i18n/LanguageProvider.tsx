@@ -1,5 +1,6 @@
 "use client";
 
+import { usePathname } from "next/navigation";
 import { createContext, useCallback, useContext, useEffect, useMemo, useSyncExternalStore, type ReactNode } from "react";
 import { dictionaries, type Dictionary, type Language } from "./dictionary";
 
@@ -38,13 +39,16 @@ function getServerSnapshot(): Language {
   return "en";
 }
 
-/** Мова сайту. Перемикач змінює `<html lang>` і заголовок вкладки, вибір пам'ятається в браузері. */
+/** Мова сайту. Перемикач змінює `<html lang>` і заголовок вкладки (свій на кожній сторінці), вибір пам'ятається в браузері. */
 export function LanguageProvider({ children }: { children: ReactNode }) {
   const lang = useSyncExternalStore(subscribe, getSnapshot, getServerSnapshot);
+  const pathname = usePathname();
+  const page = (pathname ?? "/").replace(/\/+$/, "");
+  const d = dictionaries[lang];
+  const title = page === "/about" ? d.titleAbout : page === "/contact" ? d.titleContact : d.title;
 
   useEffect(() => {
     document.documentElement.lang = lang;
-    document.title = dictionaries[lang].title;
   }, [lang]);
 
   const setLang = useCallback((next: Language) => {
@@ -54,7 +58,12 @@ export function LanguageProvider({ children }: { children: ReactNode }) {
 
   const value = useMemo(() => ({ lang, setLang, t: dictionaries[lang] }), [lang, setLang]);
 
-  return <LanguageContext.Provider value={value}>{children}</LanguageContext.Provider>;
+  return (
+    <LanguageContext.Provider value={value}>
+      <title>{title}</title>
+      {children}
+    </LanguageContext.Provider>
+  );
 }
 
 /** Поточна мова, її перемикач і словник текстів. */
