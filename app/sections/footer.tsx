@@ -10,7 +10,7 @@ export default function Footer() {
       <div className="container">
         <div className="footer-inner">
           <div className="footer-brand">
-            <Signature href="#hero" />
+            <Signature href="/#hero" />
             <span className="footer-copy font-ui text-label">{t.footer.copy}</span>
           </div>
           <p className="font-ui text-label text-ink-muted">{t.footer.tagline}</p>

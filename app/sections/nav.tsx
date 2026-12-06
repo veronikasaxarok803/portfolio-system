@@ -9,15 +9,15 @@ import { useLanguage } from "../i18n/LanguageProvider";
 export default function Nav() {
   const { lang, setLang, t } = useLanguage();
   const navItems = [
-    { label: t.nav.about, href: "#about" },
-    { label: t.nav.services, href: "#services" },
-    { label: t.nav.contact, href: "#contact" },
+    { label: t.nav.about, href: "/#about" },
+    { label: t.nav.services, href: "/#services" },
+    { label: t.nav.contact, href: "/#contact" },
   ];
 
   return (
     <header id="nav" className="nav-bar">
       <div className="container flex h-16 items-center justify-between">
-        <Signature href="#hero" />
+        <Signature href="/#hero" />
         <div className="flex items-center gap-4 lg:gap-8">
           <LanguageSwitch
             value={lang}
@@ -30,7 +30,7 @@ export default function Nav() {
             ariaLabel={t.nav.ariaLabel}
             menuLabel={t.nav.menu}
             action={
-              <LinkButton variant="secondary" href="#contact">
+              <LinkButton variant="secondary" href="/#contact">
                 {t.nav.writeToMe}
               </LinkButton>
             }
