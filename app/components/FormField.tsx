@@ -9,6 +9,8 @@ export type FormFieldProps = Omit<InputHTMLAttributes<HTMLInputElement>, "size">
   error?: boolean;
   /** Текст помилки під полем, з іконкою. Показується тільки коли `error`. */
   errorText?: string;
+  /** Візуально прихований префікс перед текстом помилки: скрінрідер читає «Помилка: …», не лише колір та іконку. */
+  errorPrefix?: string;
   /** Багаторядкове поле (`<textarea>`) для довшого тексту, наприклад опису проєкту. */
   multiline?: boolean;
 };
@@ -33,12 +35,16 @@ function ErrorIcon() {
 
 /**
  * Текстове поле з підписом. Підпис над полем, стани default, hover, focus, заповнене, помилка і disabled.
- * Помилка читається не лише кольором: є іконка й текст, зв'язаний з полем через `aria-describedby`.
+ * Помилка читається не лише кольором: є іконка й текст, зв'язаний з полем через `aria-describedby`;
+ * перед текстом стоїть візуально прихований префікс (`errorPrefix`, за замовчуванням «Помилка:»).
+ * Власний `id` поля йде в `<input>`/`<textarea>`, тож на нього можна вести посилання зі зведення помилок (`#id`);
+ * текст помилки має `id` `{id}-error`.
  */
 export function FormField({
   label,
   error = false,
   errorText,
+  errorPrefix = "Помилка:",
   multiline = false,
   disabled = false,
   id,
@@ -97,7 +103,10 @@ export function FormField({
       {showError && (
         <p id={errorId} className="flex items-start gap-2 font-ui text-label text-danger">
           <ErrorIcon />
-          <span>{errorText}</span>
+          <span>
+            <span className="sr-only">{errorPrefix} </span>
+            {errorText}
+          </span>
         </p>
       )}
     </div>

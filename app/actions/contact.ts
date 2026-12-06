@@ -1,0 +1,62 @@
+"use server";
+
+export type ContactField = "name" | "email" | "message";
+export type ContactValues = Record<ContactField, string>;
+export type ContactErrors = Partial<Record<ContactField, string>>;
+
+export type ContactState = {
+  /** idle — ще не надсилали; invalid — є помилки; success — пройшло; failure — збій. */
+  status: "idle" | "invalid" | "success" | "failure";
+  errors: ContactErrors;
+  /** Введені значення повертаємо назад, щоб React не стер поля після action. */
+  values: ContactValues;
+  /** Лічильник надсилань: за його зміною форма переносить фокус на зведення помилок. */
+  attempt: number;
+};
+
+const MAX_MESSAGE_LENGTH = 1000;
+const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+// Назва пастки нейтральна й не схожа на поля контактів, щоб автозаповнення її не торкалося.
+const TRAP_FIELD = "x_check";
+
+function read(formData: FormData, key: string): string {
+  const value = formData.get(key);
+  return typeof value === "string" ? value : "";
+}
+
+/**
+ * Перевіряє поля заявки на сервері. Листа поки не надсилає: тільки валідація і відповідь про успіх.
+ * Пробіли на початку й у кінці значень ігноруються при перевірці.
+ */
+export async function submitContact(previous: ContactState, formData: FormData): Promise<ContactState> {
+  const attempt = previous.attempt + 1;
+  const values: ContactValues = {
+    name: read(formData, "name"),
+    email: read(formData, "email"),
+    message: read(formData, "message"),
+  };
+
+  // Пастка для ботів: якщо заповнена, відповідаємо як на успіх, але нічого не робимо.
+  if (read(formData, TRAP_FIELD) !== "") {
+    return { status: "success", errors: {}, values, attempt };
+  }
+
+  const name = values.name.trim();
+  const email = values.email.trim();
+  const message = values.message.trim();
+
+  const errors: ContactErrors = {};
+  if (name === "") errors.name = "Введіть ім'я";
+  if (email === "") errors.email = "Введіть пошту";
+  else if (!EMAIL_PATTERN.test(email)) errors.email = "Пошта має містити @ і домен, наприклад name@example.com";
+  if (message === "") errors.message = "Введіть повідомлення";
+  else if (message.length > MAX_MESSAGE_LENGTH) errors.message = "Повідомлення має бути до 1000 символів";
+
+  if (Object.keys(errors).length > 0) {
+    return { status: "invalid", errors, values, attempt };
+  }
+
+  // Тут буде надсилання листа (наступний крок).
+  return { status: "success", errors: {}, values, attempt };
+}

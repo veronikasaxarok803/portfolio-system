@@ -1,5 +1,4 @@
-import { Button } from "../components/Button";
-import { FormField } from "../components/FormField";
+import ContactForm from "./contact-form";
 
 export default function Contact() {
   return (
@@ -18,16 +17,8 @@ export default function Contact() {
             Let’s find the right direction together.
           </p>
         </div>
-        <form className="contact-form flex flex-col gap-6">
-          <FormField label="YOUR NAME" name="name" type="text" placeholder="How should I call you?" autoComplete="name" />
-          <FormField label="EMAIL ADDRESS" name="email" type="email" placeholder="Where can I reach you?" autoComplete="email" />
-          <FormField label="A LITTLE ABOUT YOUR PROJECT" name="project" multiline placeholder="What would you like to create?" />
-          <Button variant="secondary" size="lg" type="submit" className="w-full justify-between! border-ink">
-            <span>LET’S TALK</span>
-            <span className="font-body text-arrow" aria-hidden="true">↗</span>
-          </Button>
-        </form>
+        <ContactForm />
       </div>
-      </section>
+    </section>
   );
 }

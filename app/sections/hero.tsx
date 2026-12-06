@@ -1,5 +1,4 @@
 import portrait from "@/assets/portrait.webp";
-import { contactHref } from "../contact";
 import { Divider } from "../components/Divider";
 import { LinkButton } from "../components/LinkButton";
 import { PortraitCard } from "../components/PortraitCard";
@@ -24,9 +23,15 @@ export default function Hero() {
               I agree each task with the manager, get approval and hand designs to developers. One of the company's
               products is fully my design.
             </p>
-            <div className="flex flex-wrap gap-4 pt-2">
-              <LinkButton href={contactHref}>WRITE TO ME</LinkButton>
-              <LinkButton variant="secondary" href="#services">
+            <div className="flex w-full flex-col gap-4 pt-2 md:w-auto md:flex-row md:flex-wrap">
+              <LinkButton href="#contact" className="w-full justify-between! md:w-auto md:justify-center!">
+                WRITE TO ME
+              </LinkButton>
+              <LinkButton
+                variant="secondary"
+                href="#services"
+                className="w-full justify-between! md:w-auto md:justify-center!"
+              >
                 HOW I CAN HELP
               </LinkButton>
             </div>
@@ -38,7 +43,7 @@ export default function Hero() {
             name="VERONIKA HARAN"
             role="UI/UX DESIGNER"
             priority
-            className="max-w-85"
+            className="max-w-none! lg:max-w-85!"
           />
         </div>
       </div>

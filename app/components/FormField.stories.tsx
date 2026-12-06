@@ -20,6 +20,8 @@ const meta = {
 | \`value\` | кероване значення, якщо поле контролює батьківський компонент | не задано |
 | \`error\` | \`true\`, \`false\` | \`false\` |
 | \`errorText\` | текст помилки під полем | не задано |
+| \`errorPrefix\` | візуально прихований префікс перед текстом помилки (його читає скрінрідер) | \`Помилка:\` |
+| \`id\` | власний id поля: на нього веде посилання зі зведення помилок (\`#id\`); текст помилки отримує \`{id}-error\` | створюється сам |
 | \`disabled\` | \`true\`, \`false\` | \`false\` |
 | \`multiline\` | \`true\` — багаторядкове поле (\`<textarea>\`), \`false\` | \`false\` |
 | \`type\` | як у \`<input>\` | \`text\` |
@@ -35,7 +37,7 @@ const meta = {
 - **hover** — межа стає \`ink\`.
 - **focus** — контур \`ink\` (\`outline-2\` з відступом \`outline-offset-2\`) з'являється при фокусі. Контраст контуру вищий за 3:1.
 - **заповнене** — є значення: межа \`ink\`. Перемикається в Controls через \`defaultValue\`.
-- **помилка** — \`error\` разом з \`errorText\`: межа \`danger\`, під полем іконка й текст \`danger\`, поле має \`aria-invalid\`, а текст помилки зв'язаний з ним через \`aria-describedby\`. Помилка видна не лише кольором.
+- **помилка** — \`error\` разом з \`errorText\`: межа \`danger\`, під полем іконка й текст \`danger\`, поле має \`aria-invalid\`, а текст помилки зв'язаний з ним через \`aria-describedby\`. Помилка видна не лише кольором, а скрінрідер перед текстом читає прихований префікс «Помилка:».
 - **disabled** — поле вимкнене, межа \`line\`, текст \`ink-muted\`, фон \`canvas\`, курсор «заборонено».
 
 ### Токени
@@ -77,6 +79,7 @@ import { FormField } from "@/app/components/FormField";
     defaultValue: { control: "text" },
     error: { control: "boolean" },
     errorText: { control: "text" },
+    errorPrefix: { control: "text" },
     disabled: { control: "boolean" },
     multiline: { control: "boolean" },
   },

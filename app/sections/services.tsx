@@ -1,3 +1,7 @@
+import { Card } from "../components/Card";
+import { Divider } from "../components/Divider";
+import { SectionMarker } from "../components/SectionMarker";
+
 const services = [
   {
     n: "01",
@@ -18,21 +22,20 @@ const services = [
 
 export default function Services() {
   return (
-    <section id="services" className="section">
+    <section id="services" className="bg-canvas text-ink">
       <div className="container">
-        <div className="section-inner section-rule services">
-          <div className="services-intro">
-            <p className="font-ui text-label">03 / SERVICES</p>
-            <h2 className="h-services font-display text-title">How I can help</h2>
+        <Divider />
+        <div className="flex flex-col gap-8 py-section">
+          <div className="flex flex-col gap-8">
+            <SectionMarker index="03">SERVICES</SectionMarker>
+            <h2 className="font-display text-title">How I can help</h2>
           </div>
-          <ol className="service-list">
+          <ol className="grid grid-cols-1 gap-6 lg:grid-cols-3">
             {services.map((s) => (
-              <li key={s.n} className="service">
-                <span className="font-ui text-label">{s.n}</span>
-                <div>
-                  <h3 className="font-display text-subheading">{s.title}</h3>
-                  <p className="service-text font-body text-body">{s.text}</p>
-                </div>
+              <li key={s.n}>
+                <Card index={s.n} title={s.title}>
+                  {s.text}
+                </Card>
               </li>
             ))}
           </ol>

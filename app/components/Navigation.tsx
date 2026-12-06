@@ -28,7 +28,7 @@ const itemDefault = "text-ink-muted hover:text-ink hover:underline";
 const itemActive = "text-ink underline decoration-accent decoration-2";
 
 /**
- * Навігація сайту. На широкому екрані пункти стоять у ряд, на вузькому згортаються в кнопку:
+ * Навігація сайту. Від 1024px (`lg`) пункти стоять у ряд, на вужчих екранах (375 і 768) згортаються в кнопку:
  * відкрите меню з'являється поверх контенту й закривається клавішею Escape або кліком поза меню.
  * Стани пункту: default, hover, focus (контур для клавіатури), активний.
  */
@@ -68,7 +68,7 @@ export function Navigation({
 
   return (
     <nav ref={rootRef} aria-label={ariaLabel} className={`relative ${className}`.trim()}>
-      <div className="md:hidden">
+      <div className="lg:hidden">
         <Button
           variant="secondary"
           aria-expanded={open}
@@ -82,9 +82,9 @@ export function Navigation({
       {/* На вузькому екрані це панель поверх контенту (absolute), на широкому обгортка зникає (contents). */}
       <div
         id={menuId}
-        className={`${open ? "absolute right-0 top-full z-10 mt-2 border border-line bg-canvas p-4" : "hidden"} md:contents`}
+        className={`${open ? "absolute right-0 top-full z-10 mt-2 border border-line bg-canvas p-4" : "hidden"} lg:contents`}
       >
-        <ul className="flex flex-col gap-2 md:flex-row md:items-center md:gap-8">
+        <ul className="flex flex-col gap-2 lg:flex-row lg:items-center lg:gap-8">
           {items.map((item) => {
             const isActive = item.href === active;
             return (

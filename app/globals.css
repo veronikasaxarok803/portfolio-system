@@ -79,8 +79,11 @@
   --aspect-portrait: 4 / 5;
   --aspect-cover: 4 / 3;
 
-  /* Ширина контенту сторінки: ЛИШЕ для сторінок і секцій, не для компонентів. */
+  /* Токени розкладки: ЛИШЕ для сторінок і секцій, не для компонентів. */
+  /* Ширина контенту сторінки. */
   --container-page: 1224px;
+  /* Відстань між секціями (верхній і нижній відступ секції). У Figma єдиного значення немає: відступи секцій 58–66px, взято 64px. */
+  --spacing-section: 64px;
 }
 
 /* Шрифти за роллю; значення приходять з next/font (app/fonts.ts). */
@@ -99,25 +102,28 @@
   }
 }
 
-/* Спільні елементи */
-.container {
-  max-width: calc(var(--container-page) + 216px);
-  margin: 0 auto;
-  padding-inline: 108px;
-}
-
-
-/* Перший екран */
+/*
+  Спільні елементи розкладки. Ширина контенту — токен --container-page, відстань між секціями — --spacing-section.
+  Бічні поля — кроки системи: 16 (375), 24 (md, 768), 32 (lg, 1024). На xl контейнер не ширший за контент + поля.
+*/
+.container,
 .intro {
-  max-width: calc(var(--container-page) + 216px);
-  margin: 0 auto;
-  padding: 0 108px 64px;
+  width: 100%;
+  max-width: calc(var(--container-page) + var(--spacing) * 16);
+  margin-inline: auto;
+  padding-inline: calc(var(--spacing) * 4);
 }
 
-@media (max-width: 1200px) {
-  .intro { padding: 0 48px 48px; }
+.intro {
+  padding-bottom: var(--spacing-section);
 }
 
-@media (max-width: 767px) {
-  .intro { padding: 0 20px 40px; }
+@media (min-width: 768px) {
+  .container,
+  .intro { padding-inline: calc(var(--spacing) * 6); }
+}
+
+@media (min-width: 1024px) {
+  .container,
+  .intro { padding-inline: calc(var(--spacing) * 8); }
 }

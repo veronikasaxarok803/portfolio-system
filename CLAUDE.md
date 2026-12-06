@@ -7,7 +7,7 @@
 Сайт-портфоліо UI/UX-дизайнерки Veronika Haran. Next.js (App Router) + React 19 + TypeScript, Tailwind CSS v4, oxlint, Storybook 10. Шрифти через `next/font` (`app/fonts.ts`). Публікується на Vercel.
 - `app/globals.css`, блок `@theme` — єдине джерело токенів (збігаються зі змінними Figma).
 - `app/components/` — компоненти й їхні історії (`*.stories.tsx`).
-- `app/sections/` — секції головної (`nav`, `hero`, `about`, `services`, `contact`, `footer`; id збігається з назвою), `app/sections.css` — їхні стилі, `app/contact.ts` — адреса для кнопок `WRITE TO ME`.
+- `app/sections/` — секції головної (`nav`, `hero`, `about`, `services`, `contact`, `footer`; id збігається з назвою), `app/sections.css` — їхні стилі.
 - `assets/` — картинки (`forma-cover.png`, `portrait.webp`).
 
 ## Кольори
@@ -45,7 +45,7 @@
 - Відступи: окремих токенів немає. У компонентах тільки кроки 8, 12, 16, 24, 32 px, тобто числа 2, 3, 4, 6, 8 у класах: `p-4`, `gap-2`, `px-6 py-3`.
 - Радіуси: `rounded-control` (кнопки, поля) і `rounded-card` (картки), обидва 0px.
 - Пропорції: `aspect-portrait` (4/5, портрет), `aspect-cover` (4/3, обкладинка роботи).
-- Токен розкладки `--container-page` (1224px): тільки для сторінок і секцій, не для компонентів.
+- Токени розкладки (тільки для сторінок і секцій, не для компонентів): `--container-page` (1224px, ширина контенту) і `--spacing-section` (64px, верхній і нижній відступ секції). Бічні поля контейнера беруться з кроків системи: 16 px (375), 24 px (md), 32 px (lg).
 
 ## Компоненти
 Лежать у `app/components/`, кожен має `<Name>.stories.tsx`. Приклад імпорту: `import { Button } from "./Button"`.
@@ -54,12 +54,13 @@
 |---|---|---|
 | `Button` | `variant`: `primary`, `secondary`; `size`: `md`, `lg`; `disabled`, `disabledReason` | default, hover, focus, disabled |
 | `LinkButton` | як `Button` + `href`, `arrow` (↗) | default, hover, focus |
-| `FormField` | `label`, `error`, `errorText`, `disabled`, будь-які props `<input>` | default, hover, focus, заповнене, помилка, disabled |
-| `Navigation` | `items`, `active`, `action`, `menuLabel`; ряд на широкому екрані, кнопка-меню на вузькому | пункт: default, hover, focus, активний |
+| `FormField` | `label`, `error`, `errorText`, `errorPrefix` (прихований префікс, «Помилка:»), `multiline`, `id` (власний, помилка має `{id}-error`), `disabled`, будь-які props `<input>`, зокрема `autoComplete` | default, hover, focus, заповнене, помилка, disabled |
+| `Navigation` | `items`, `active`, `action`, `menuLabel`; ряд від 1024px (`lg:`), на вужчих (375, 768) кнопка-меню | пункт: default, hover, focus, активний |
 | `WorkCard` | `title`, `description`, `image`, `imageAlt`, `href`; вся картка — посилання | default, hover, focus |
 | `PortraitCard` | `image`, `imageAlt`, `name`, `role`, `priority` | не інтерактивна |
 | `Signature` | `text`, `href` | default, focus |
 | `SectionMarker` | `index`, `children` | не інтерактивна |
+| `Card` | `index`, `title`, `children` (текст); заповнює висоту комірки | не інтерактивна |
 | `Divider` | `className` | не інтерактивна |
 
 Службові: `buttonStyles.ts` — спільні класи `Button` і `LinkButton`.
@@ -67,7 +68,7 @@
 ## Правила
 - Кольори, розміри тексту, радіуси й пропорції беремо тільки з токенів `@theme`. Значення оголошуємо лише там; hex у компонентах не пишемо.
 - Класів, яких немає в `@theme` (`text-white`, `bg-black`, `text-lg`, `rounded-lg`), не використовуємо: вони не працюють.
-- Відступи в компонентах тільки з кроків 8, 12, 16, 24, 32 px (числа 2, 3, 4, 6, 8). Токени розкладки сторінки (`--container-page`) тільки на сторінках і в секціях.
+- Відступи в компонентах тільки з кроків 8, 12, 16, 24, 32 px (числа 2, 3, 4, 6, 8). Токени розкладки сторінки (`--container-page`, `--spacing-section`) тільки на сторінках і в секціях; ширину контенту й відстань між секціями задаємо тільки ними.
 - Довільні значення в квадратних дужках заборонені: `p-[13px]`, `h-[150px]`, `text-[#e94a22]`.
 - Нові кольори не додаємо. Потрібен інший колір — спершу запитай користувачку.
 - Спершу використовуй готові компоненти, новий створюй, лише якщо жоден не підходить.
@@ -75,6 +76,8 @@
 - Вимкнену кнопку робимо через `aria-disabled` (не атрибут `disabled`), з поясненням у `disabledReason`.
 - Картинки лежать в `assets/` і імпортуються в код (`import cover from "@/assets/forma-cover.png"`).
 - Після змін у компоненті оновлюй його історію (`*.stories.tsx`) і документацію в Storybook.
+- Ширини курсу в класах Tailwind: 375 — без префікса, 768 — `md:`, 1024 — `lg:`, 1440 — `xl:` (діє від 1280). `sm:` і `2xl:` не використовуємо.
+- Секції головної (`app/sections/`) — не компоненти системи: історій у Storybook вони не потребують. Кожна секція — окремий файл з `id` з `docs/homepage.md`.
 - Перед комітом: `npm run build` і `npm run lint`.
 
 ## Посилання

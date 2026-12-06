@@ -1,4 +1,3 @@
-import { contactHref } from "../contact";
 import { LinkButton } from "../components/LinkButton";
 import { Navigation } from "../components/Navigation";
 import { Signature } from "../components/Signature";
@@ -17,7 +16,7 @@ export default function Nav() {
         <Navigation
           items={navItems}
           action={
-            <LinkButton variant="secondary" href={contactHref}>
+            <LinkButton variant="secondary" href="#contact">
               WRITE TO ME
             </LinkButton>
           }
