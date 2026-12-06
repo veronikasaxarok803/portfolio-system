@@ -2,22 +2,23 @@
 
 import { LanguageSwitch } from "../components/LanguageSwitch";
 import { LinkButton } from "../components/LinkButton";
-import { Navigation } from "../components/Navigation";
+import { Navigation, useIsCurrentPage } from "../components/Navigation";
 import { Signature } from "../components/Signature";
 import { useLanguage } from "../i18n/LanguageProvider";
 
 export default function Nav() {
   const { lang, setLang, t } = useLanguage();
+  const onHome = useIsCurrentPage("/");
   const navItems = [
-    { label: t.nav.about, href: "/#about" },
+    { label: t.nav.about, href: "/about" },
     { label: t.nav.services, href: "/#services" },
-    { label: t.nav.contact, href: "/#contact" },
+    { label: t.nav.contact, href: "/contact" },
   ];
 
   return (
     <header id="nav" className="nav-bar">
       <div className="container flex h-16 items-center justify-between">
-        <Signature href="/#hero" />
+        <Signature href="/" current={onHome} />
         <div className="flex items-center gap-4 lg:gap-8">
           <LanguageSwitch
             value={lang}

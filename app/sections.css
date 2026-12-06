@@ -59,13 +59,13 @@
 /* md: 768 */
 @media (min-width: 768px) {
   .nav-bar { padding-top: 24px; }
-  .footer-inner { flex-direction: row; justify-content: space-between; align-items: center; }
   .footer-copy { margin-left: 48px; }
 }
 
 /* lg: 1024 */
 @media (min-width: 1024px) {
   .nav-bar { padding-top: 32px; }
+  .footer-inner { flex-direction: row; justify-content: space-between; align-items: center; }
 }
 
 /* xl: 1280 — дві колонки */

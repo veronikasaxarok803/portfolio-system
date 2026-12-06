@@ -27,12 +27,12 @@ export default function Hero() {
               {t.hero.text}
             </p>
             <div className="flex w-full flex-col gap-4 pt-2 md:w-auto md:flex-row md:flex-wrap">
-              <LinkButton href="#contact" className="w-full justify-between! md:w-auto md:justify-center!">
+              <LinkButton href="/#contact" className="w-full justify-between! md:w-auto md:justify-center!">
                 {t.hero.write}
               </LinkButton>
               <LinkButton
                 variant="secondary"
-                href="#services"
+                href="/#services"
                 className="w-full justify-between! md:w-auto md:justify-center!"
               >
                 {t.hero.help}

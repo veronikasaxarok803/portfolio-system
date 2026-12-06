@@ -10,7 +10,7 @@
 
 ## 02. Hero · `hero`
 
-- **Зміст:** мітка `01 UI/UX DESIGNER`, `PORTFOLIO / VOL. 2026`, H1 «Veronika Haran», заголовок «I design SaaS for store chains from brief to handoff», текст «I agree each task with the manager, get approval and hand designs to developers. One of the company's products is fully my design.», кнопки `WRITE TO ME` (на `#contact`) і `HOW I CAN HELP` (на `#services`), портрет.
+- **Зміст:** мітка `01 UI/UX DESIGNER`, `PORTFOLIO / VOL. 2026`, H1 «Veronika Haran», заголовок «I design SaaS for store chains from brief to handoff», текст «I agree each task with the manager, get approval and hand designs to developers. One of the company's products is fully my design.», кнопки `WRITE TO ME` (на `/#contact`) і `HOW I CAN HELP` (на `/#services`), портрет.
 - **375:** одна колонка, H1 72px (`text-display-sm`), кнопки на всю ширину одна під одною, фото на всю ширину під текстом.
 - **768:** одна колонка, H1 72px в один рядок, кнопки за шириною тексту в ряд, фото на всю ширину під текстом.
 - **1024:** H1 146px, текст ліворуч, фото праворуч (340px, `lg`), проміжок 40px (80px від 1280).

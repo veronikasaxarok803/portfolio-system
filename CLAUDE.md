@@ -55,11 +55,11 @@
 | `Button` | `variant`: `primary`, `secondary`; `size`: `md`, `lg`; `disabled`, `disabledReason` | default, hover, focus, disabled |
 | `LinkButton` | як `Button` + `href`, `arrow` (↗) | default, hover, focus |
 | `FormField` | `label`, `error`, `errorText`, `errorPrefix` (прихований префікс, «Error:»), `multiline`, `id` (власний, помилка має `{id}-error`), `disabled`, будь-які props `<input>`, зокрема `autoComplete` | default, hover, focus, заповнене, помилка, disabled |
-| `Navigation` | `items`, `active`, `action`, `menuLabel`; ряд від 1024px (`lg:`), на вужчих (375, 768) кнопка-меню | пункт: default, hover, focus, активний |
+| `Navigation` | `items`, `action`, `menuLabel`, `ariaLabel`; поточну сторінку визначає сама через `usePathname` (`aria-current="page"`); ряд від 1024px (`lg:`), на вужчих (375, 768) кнопка-розкриття з `aria-expanded` і `aria-controls`; поле натискання кнопки й пунктів меню не менше 44×44 px | пункт: default, hover, focus, активний |
 | `WorkCard` | `title`, `description`, `image`, `imageAlt`, `href`; вся картка — посилання | default, hover, focus |
 | `PortraitCard` | `image`, `imageAlt`, `name`, `role`, `priority` | не інтерактивна |
 | `LanguageSwitch` | `value` (`en`/`uk`), `onChange`, `ariaLabel`, `names` | default, hover, focus, активна мова |
-| `Signature` | `text`, `href` | default, focus |
+| `Signature` | `text`, `href` (через `Link`), `current` (`aria-current="page"`) | default, focus |
 | `SectionMarker` | `index`, `children`, `tone` (`default`, `onAccent` для акцентного фону) | не інтерактивна |
 | `Card` | `index`, `title`, `children` (текст); заповнює висоту комірки | не інтерактивна |
 | `Divider` | `className` | не інтерактивна |

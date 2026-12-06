@@ -130,6 +130,7 @@ const en = {
     },
   },
   footer: {
+    navLabel: "Footer",
     copy: "© 2026 VERONIKA HARAN",
     tagline: "THOUGHTFUL DESIGN. MEANINGFUL CONNECTIONS.",
   },
@@ -266,6 +267,7 @@ const uk: Dictionary = {
     },
   },
   footer: {
+    navLabel: "Футер",
     copy: "© 2026 ВЕРОНІКА ГАРАН",
     tagline: "ПРОДУМАНИЙ ДИЗАЙН. СПРАВЖНІ ЗВ'ЯЗКИ.",
   },
