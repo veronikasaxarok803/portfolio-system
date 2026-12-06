@@ -7,7 +7,7 @@
 Сайт-портфоліо UI/UX-дизайнерки Veronika Haran. Next.js (App Router) + React 19 + TypeScript, Tailwind CSS v4, oxlint, Storybook 10. Шрифти через `next/font` (`app/fonts.ts`). Публікується на Vercel.
 - `app/globals.css`, блок `@theme` — єдине джерело токенів (збігаються зі змінними Figma).
 - `app/components/` — компоненти й їхні історії (`*.stories.tsx`).
-- `app/sections/` — секції сторінки, `app/sections.css` — стилі секцій 02–06.
+- `app/sections/` — секції головної (`nav`, `hero`, `about`, `services`, `contact`, `footer`; id збігається з назвою), `app/sections.css` — їхні стилі, `app/contact.ts` — адреса для кнопок `WRITE TO ME`.
 - `assets/` — картинки (`forma-cover.png`, `portrait.webp`).
 
 ## Кольори
@@ -28,7 +28,8 @@
 
 | Клас | Розмір | Жирність | Для чого |
 |---|---|---|---|
-| `text-display` | 146px | 700 | головний заголовок першого екрана |
+| `text-display` | 146px | 700 | головний заголовок першого екрана (від 768px) |
+| `text-display-sm` | 72px | 700 | той самий заголовок на екранах до 768px: `text-display-sm md:text-display` |
 | `text-title` | 64px | 700 | заголовок секції |
 | `text-heading` | 44px | 700 | підзаголовок секції |
 | `text-subheading` | 28px | 700 | назва картки |
@@ -78,5 +79,6 @@
 
 ## Посилання
 - План сайту: `План сайту-портфоліо.md` у корені.
+- Опис головної (секції, id, поведінка на 375/768/1024/1440): `docs/homepage.md`.
 - Дизайн у Figma: посилання в `README.md` (вузол 2:3430).
 - Storybook: `npm run storybook` (http://localhost:6006), збірка `npm run build-storybook`. Сторінка токенів — `stories/Tokens.mdx`.

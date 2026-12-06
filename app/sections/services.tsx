@@ -1,41 +1,29 @@
 const services = [
   {
     n: "01",
-    title: "Web design",
-    text: "Distinctive websites that communicate clearly and guide people to the next step.",
-    tags: "LANDING PAGES / CORPORATE WEBSITES",
+    title: "Desktop and mobile SaaS interfaces",
+    text: "I design desktop screens for SaaS products and adapt them for mobile. I was the first to start the foldable iPhone adaptation.",
   },
   {
     n: "02",
-    title: "UI/UX design",
-    text: "Intuitive digital experiences, built around real people and the way they work.",
-    tags: "USER FLOWS / WIREFRAMES / INTERFACES",
+    title: "Figma components",
+    text: "I introduced slots where our system needed them. Designers now reorder elements and add data without making new variants.",
   },
   {
     n: "03",
-    title: "Design systems",
-    text: "A consistent visual language that keeps your product clear as it grows.",
-    tags: "UI KITS / COMPONENTS / DESIGN GUIDELINES",
+    title: "From task to handoff",
+    text: "I discuss each task with the manager and hand designs to developers once it's approved. One of the company's products is fully my design.",
   },
 ];
 
 export default function Services() {
   return (
-    <section className="section">
+    <section id="services" className="section">
       <div className="container">
         <div className="section-inner section-rule services">
           <div className="services-intro">
-            <p className="font-ui text-label">03 / WHAT I CAN HELP WITH</p>
-            <h2 className="h-services font-display text-title">
-              Design with
-              <br />
-              a purpose.
-            </h2>
-            <p className="services-lead font-body text-body">
-              From the first question to the final screen.
-              <br />
-              Thoughtful design at every step.
-            </p>
+            <p className="font-ui text-label">03 / SERVICES</p>
+            <h2 className="h-services font-display text-title">How I can help</h2>
           </div>
           <ol className="service-list">
             {services.map((s) => (
@@ -44,7 +32,6 @@ export default function Services() {
                 <div>
                   <h3 className="font-display text-subheading">{s.title}</h3>
                   <p className="service-text font-body text-body">{s.text}</p>
-                  <p className="service-tags font-ui text-label">{s.tags}</p>
                 </div>
               </li>
             ))}

@@ -14,4 +14,4 @@ export default meta;
 type Story = StoryObj<typeof meta>;
 
 export const Playground: Story = {};
-export const Secondary: Story = { args: { variant: "secondary", children: "GET IN TOUCH" } };
+export const Secondary: Story = { args: { variant: "secondary", children: "WRITE TO ME" } };

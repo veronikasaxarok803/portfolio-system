@@ -1,21 +1,21 @@
+import Nav from "./sections/nav";
 import Hero from "./sections/hero";
-import Concepts from "./sections/concepts";
-import Services from "./sections/services";
 import About from "./sections/about";
-import Process from "./sections/process";
-import Testimonials from "./sections/testimonials";
+import Services from "./sections/services";
 import Contact from "./sections/contact";
+import Footer from "./sections/footer";
 
 export default function Home() {
   return (
-    <main>
-      <Hero />
-      <Concepts />
-      <Services />
-      <About />
-      <Process />
-      <Testimonials />
-      <Contact />
-    </main>
+    <>
+      <Nav />
+      <main>
+        <Hero />
+        <About />
+        <Services />
+        <Contact />
+      </main>
+      <Footer />
+    </>
   );
 }

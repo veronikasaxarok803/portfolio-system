@@ -1,4 +1,4 @@
-/* Секції 02–06 та футер. Кольори й типографіка беруться з токенів у globals.css. */
+/* Навігація, секції about, services, contact та футер. Кольори й типографіка беруться з токенів у globals.css. */
 
 .section {
   background: var(--color-canvas);
@@ -9,55 +9,12 @@
   border-top: 1px solid var(--color-line);
 }
 
-/* 02 Selected concepts */
-.concepts {
-  padding: 56px 0 152px;
+/* Навігація: верхній відступ той самий, що був у першого екрана */
+.nav-bar {
+  padding-top: 32px;
 }
 
-.concepts-head {
-  display: flex;
-  justify-content: space-between;
-  align-items: flex-start;
-  gap: 32px;
-  margin-top: 32px;
-}
-
-.lead {
-  margin-top: 24px;
-  max-width: 780px;
-  color: var(--color-ink-muted);
-}
-
-.tag-note {
-  margin-top: 128px;
-  color: var(--color-ink-muted);
-  text-align: right;
-  white-space: nowrap;
-}
-
-.concept-grid {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 596px));
-  justify-content: space-between;
-  gap: 32px;
-  margin-top: 64px;
-}
-
-.concept-title {
-  margin-top: 24px;
-}
-
-.concept-kind {
-  margin-top: 12px;
-  color: var(--color-ink-muted);
-}
-
-.concept-desc {
-  margin-top: 12px;
-  color: var(--color-ink-muted);
-}
-
-/* 03 Services */
+/* Services */
 .services {
   display: grid;
   grid-template-columns: 450px 1fr;
@@ -84,8 +41,9 @@
 .service {
   display: grid;
   grid-template-columns: 62px 1fr;
-  height: 164px;
+  min-height: 164px;
   padding-top: 8px;
+  padding-bottom: 24px;
   border-top: 1px solid var(--color-line);
 }
 
@@ -104,7 +62,7 @@
   color: var(--color-ink-muted);
 }
 
-/* 04 About */
+/* About */
 .about {
   background: var(--color-ink);
   color: var(--color-canvas);
@@ -153,39 +111,7 @@
   color: var(--color-accent);
 }
 
-/* 05 Process */
-.process {
-  padding: 64px 0 104px;
-}
-
-.h-process {
-  margin-top: 32px;
-}
-
-.steps {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 32px;
-  margin: 72px 0 0;
-  padding: 0;
-  list-style: none;
-}
-
-.step {
-  border-top: 1px solid var(--color-line);
-  padding-top: 24px;
-}
-
-.step-title {
-  margin-top: 24px;
-}
-
-.step-text {
-  margin-top: 16px;
-  color: var(--color-ink-muted);
-}
-
-/* 06 Contact */
+/* Contact */
 .contact {
   background: var(--color-accent);
   color: var(--color-ink);
@@ -238,22 +164,18 @@
 /* Tablet */
 @media (max-width: 1200px) {
   .container { padding-inline: 48px; }
-  .concept-grid { grid-template-columns: minmax(0, 1fr); justify-content: start; }
+  .nav-bar { padding-top: 24px; }
   .services { grid-template-columns: 1fr; row-gap: 40px; }
   .service-list { margin-top: 0; }
   .about-grid { grid-template-columns: 1fr; row-gap: 40px; }
   .about-right { padding-top: 0; }
-  .steps { grid-template-columns: repeat(2, 1fr); row-gap: 40px; }
   .contact-grid { grid-template-columns: 1fr; row-gap: 48px; }
-  .tag-note { display: none; }
 }
 
-/* Mobile */
-@media (max-width: 800px) {
+/* Mobile: межа 767px, щоб 768px (`md` у Tailwind) вважався широким скрізь */
+@media (max-width: 767px) {
   .container { padding-inline: 20px; }
-  .concepts { padding-bottom: 80px; }
-  .service { height: auto; padding-bottom: 24px; }
-  .steps { grid-template-columns: 1fr; }
+  .nav-bar { padding-top: 16px; }
   .footer-inner { flex-direction: column; justify-content: center; align-items: flex-start; gap: 12px; }
   .footer-copy { margin-left: 16px; }
 }

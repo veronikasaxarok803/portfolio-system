@@ -4,7 +4,7 @@ import "./globals.css";
 import "./sections.css";
 
 export const metadata: Metadata = {
-  title: "Veronika Haran — UI/UX & Web Designer",
+  title: "Veronika Haran — UI/UX Designer",
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
