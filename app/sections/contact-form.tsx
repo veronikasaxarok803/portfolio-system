@@ -4,6 +4,7 @@ import { useActionState, useEffect, useRef } from "react";
 import { submitContact, type ContactState } from "../actions/contact";
 import { Button } from "../components/Button";
 import { FormField } from "../components/FormField";
+import { useLanguage } from "../i18n/LanguageProvider";
 
 const initialState: ContactState = {
   status: "idle",
@@ -11,10 +12,6 @@ const initialState: ContactState = {
   values: { name: "", email: "", message: "" },
   attempt: 0,
 };
-
-const SUCCESS_TEXT = "Message sent. I will reply to your email within one business day.";
-const FAILURE_TEXT =
-  "The message was not sent because of a site error. Please try again or write to me at veronikamorozenko495@gmail.com.";
 
 const ids = {
   name: "contact-name",
@@ -35,6 +32,7 @@ function valuesFrom(formData: FormData) {
 }
 
 export default function ContactForm() {
+  const { t } = useLanguage();
   const submitting = useRef(false);
   const summaryRef = useRef<HTMLElement>(null);
 
@@ -59,7 +57,11 @@ export default function ContactForm() {
     if (hasErrors) summaryRef.current?.focus();
   }, [hasErrors, state.attempt]);
 
-  const statusText = state.status === "success" ? SUCCESS_TEXT : state.status === "failure" ? FAILURE_TEXT : "";
+  const statusText = state.status === "success" ? t.form.success : state.status === "failure" ? t.form.failure : "";
+  const errorText = (field: (typeof fieldOrder)[number]) => {
+    const code = state.errors[field];
+    return code ? t.form.errors[code] : undefined;
+  };
 
   return (
     <div className="contact-form w-full max-w-170 rounded-card border border-ink bg-canvas p-6">
@@ -79,7 +81,7 @@ export default function ContactForm() {
               className="flex flex-col gap-3 rounded-card border border-danger bg-surface p-4 outline-offset-2 focus-visible:outline-2 focus-visible:outline-ink"
             >
               <h2 id={ids.summaryTitle} className="font-display text-subheading text-ink">
-                Please check the form
+                {t.form.summary}
               </h2>
               <ul className="flex flex-col gap-2 font-ui text-label">
                 {errorFields.map((field) => (
@@ -88,7 +90,7 @@ export default function ContactForm() {
                       href={`#${ids[field]}`}
                       className="text-danger underline outline-offset-2 focus-visible:outline-2 focus-visible:outline-ink"
                     >
-                      {state.errors[field]}
+                      {errorText(field)}
                     </a>
                   </li>
                 ))}
@@ -99,54 +101,57 @@ export default function ContactForm() {
           <FormField
             id={ids.name}
             name="name"
-            label="Name"
+            label={t.form.name}
             type="text"
             autoComplete="name"
             defaultValue={state.values.name}
             error={Boolean(state.errors.name)}
-            errorText={state.errors.name}
+            errorText={errorText("name")}
+            errorPrefix={t.form.errorPrefix}
           />
           <FormField
             id={ids.email}
             name="email"
-            label="Email"
+            label={t.form.email}
             type="email"
             autoComplete="email"
             defaultValue={state.values.email}
             error={Boolean(state.errors.email)}
-            errorText={state.errors.email}
+            errorText={errorText("email")}
+            errorPrefix={t.form.errorPrefix}
           />
           <div className="flex flex-col gap-2">
             <FormField
               id={ids.message}
               name="message"
-              label="Message"
+              label={t.form.message}
               multiline
               defaultValue={state.values.message}
               aria-describedby={ids.hint}
               error={Boolean(state.errors.message)}
-              errorText={state.errors.message}
+              errorText={errorText("message")}
+              errorPrefix={t.form.errorPrefix}
             />
             {!state.errors.message && (
               <p id={ids.hint} className="font-ui text-label text-ink-muted">
-                up to 1000 characters
+                {t.form.hint}
               </p>
             )}
           </div>
 
           {/* Пастка для ботів: поза екраном, поза Tab, прихована від скрінрідерів. */}
           <div aria-hidden="true" className="sr-only">
-            <FormField name="x_check" label="Do not fill in this field" type="text" tabIndex={-1} autoComplete="off" />
+            <FormField name="x_check" label={t.form.trap} type="text" tabIndex={-1} autoComplete="off" />
           </div>
 
           <div className="flex flex-col gap-3">
             <Button variant="secondary" size="lg" type="submit" disabled={isPending} className="w-full justify-between! border-ink">
-              <span>{isPending ? "Sending…" : "Send message"}</span>
+              <span>{isPending ? t.form.sending : t.form.send}</span>
               <span className="font-body text-arrow" aria-hidden="true">
                 ↗
               </span>
             </Button>
-            <p className="font-ui text-label text-ink-muted">I will reply within one business day.</p>
+            <p className="font-ui text-label text-ink-muted">{t.form.note}</p>
           </div>
         </form>
       )}

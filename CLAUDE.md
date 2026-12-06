@@ -58,6 +58,7 @@
 | `Navigation` | `items`, `active`, `action`, `menuLabel`; ряд від 1024px (`lg:`), на вужчих (375, 768) кнопка-меню | пункт: default, hover, focus, активний |
 | `WorkCard` | `title`, `description`, `image`, `imageAlt`, `href`; вся картка — посилання | default, hover, focus |
 | `PortraitCard` | `image`, `imageAlt`, `name`, `role`, `priority` | не інтерактивна |
+| `LanguageSwitch` | `value` (`en`/`uk`), `onChange`, `ariaLabel`, `names` | default, hover, focus, активна мова |
 | `Signature` | `text`, `href` | default, focus |
 | `SectionMarker` | `index`, `children`, `tone` (`default`, `onAccent` для акцентного фону) | не інтерактивна |
 | `Card` | `index`, `title`, `children` (текст); заповнює висоту комірки | не інтерактивна |
@@ -79,6 +80,12 @@
 - Ширини курсу в класах Tailwind: 375 — без префікса, 768 — `md:`, 1024 — `lg:`, 1440 — `xl:` (діє від 1280). `sm:` і `2xl:` не використовуємо.
 - Секції головної (`app/sections/`) — не компоненти системи: історій у Storybook вони не потребують. Кожна секція — окремий файл з `id` з `docs/homepage.md`.
 - Перед комітом: `npm run build` і `npm run lint`.
+
+## Мови (EN/UA)
+- Усі тексти сайту лежать в `app/i18n/dictionary.ts` двома мовами (`en`, `uk`) з однаковими ключами; у секціях тексти не пишемо, беремо через `const { t } = useLanguage()` з `app/i18n/LanguageProvider.tsx`.
+- Перший показ завжди англійський; вибір зберігається в `localStorage` (ключ `lang`), перемикач `LanguageSwitch` стоїть у `app/sections/nav.tsx`. Змінюються `<html lang>` і заголовок вкладки.
+- Українською звертаємося на «ви». Помилки сервера повертаються кодами (`ContactErrorCode`), текст бере форма зі словника. Лист на пошту завжди англійською.
+- Новий текст додаємо в обидві мови одразу.
 
 ## Форма заявки
 - Форма — `app/sections/contact-form.tsx`, серверна функція (Server Action) — `app/actions/contact.ts`: перевіряє поля й пастку для ботів, потім надсилає лист через Resend (`resend.emails.send()`, клієнт створюється всередині функції).

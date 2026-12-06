@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { inter, spaceGrotesk, ibmPlexMono } from "./fonts";
 import "./globals.css";
 import "./sections.css";
+import { LanguageProvider } from "./i18n/LanguageProvider";
 
 export const metadata: Metadata = {
   title: "Veronika Haran — UI/UX Designer",
@@ -10,7 +11,9 @@ export const metadata: Metadata = {
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en" className={`${inter.variable} ${spaceGrotesk.variable} ${ibmPlexMono.variable}`}>
-      <body>{children}</body>
+      <body>
+        <LanguageProvider>{children}</LanguageProvider>
+      </body>
     </html>
   );
 }

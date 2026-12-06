@@ -1,26 +1,41 @@
+"use client";
+
+import { LanguageSwitch } from "../components/LanguageSwitch";
 import { LinkButton } from "../components/LinkButton";
 import { Navigation } from "../components/Navigation";
 import { Signature } from "../components/Signature";
-
-const navItems = [
-  { label: "ABOUT", href: "#about" },
-  { label: "SERVICES", href: "#services" },
-  { label: "CONTACT", href: "#contact" },
-];
+import { useLanguage } from "../i18n/LanguageProvider";
 
 export default function Nav() {
+  const { lang, setLang, t } = useLanguage();
+  const navItems = [
+    { label: t.nav.about, href: "#about" },
+    { label: t.nav.services, href: "#services" },
+    { label: t.nav.contact, href: "#contact" },
+  ];
+
   return (
     <header id="nav" className="nav-bar">
       <div className="container flex h-16 items-center justify-between">
         <Signature href="#hero" />
-        <Navigation
-          items={navItems}
-          action={
-            <LinkButton variant="secondary" href="#contact">
-              WRITE TO ME
-            </LinkButton>
-          }
-        />
+        <div className="flex items-center gap-4 lg:gap-8">
+          <LanguageSwitch
+            value={lang}
+            onChange={setLang}
+            ariaLabel={t.language.label}
+            names={{ en: t.language.en, uk: t.language.uk }}
+          />
+          <Navigation
+            items={navItems}
+            ariaLabel={t.nav.ariaLabel}
+            menuLabel={t.nav.menu}
+            action={
+              <LinkButton variant="secondary" href="#contact">
+                {t.nav.writeToMe}
+              </LinkButton>
+            }
+          />
+        </div>
       </div>
     </header>
   );

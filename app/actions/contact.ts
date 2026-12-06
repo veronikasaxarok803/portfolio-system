@@ -4,7 +4,9 @@ import { Resend } from "resend";
 
 export type ContactField = "name" | "email" | "message";
 export type ContactValues = Record<ContactField, string>;
-export type ContactErrors = Partial<Record<ContactField, string>>;
+/** Код помилки: текст для нього бере форма зі словника відповідної мови. */
+export type ContactErrorCode = "nameRequired" | "emailRequired" | "emailInvalid" | "messageRequired" | "messageTooLong";
+export type ContactErrors = Partial<Record<ContactField, ContactErrorCode>>;
 
 export type ContactState = {
   /** idle — ще не надсилали; invalid — є помилки; success — пройшло; failure — збій. */
@@ -54,11 +56,11 @@ export async function submitContact(previous: ContactState, formData: FormData):
   const message = values.message.trim();
 
   const errors: ContactErrors = {};
-  if (name === "") errors.name = "Enter your name";
-  if (email === "") errors.email = "Enter your email";
-  else if (!EMAIL_PATTERN.test(email)) errors.email = "Email must contain @ and a domain, for example name@example.com";
-  if (message === "") errors.message = "Enter a message";
-  else if (message.length > MAX_MESSAGE_LENGTH) errors.message = "Message must be up to 1000 characters";
+  if (name === "") errors.name = "nameRequired";
+  if (email === "") errors.email = "emailRequired";
+  else if (!EMAIL_PATTERN.test(email)) errors.email = "emailInvalid";
+  if (message === "") errors.message = "messageRequired";
+  else if (message.length > MAX_MESSAGE_LENGTH) errors.message = "messageTooLong";
 
   if (Object.keys(errors).length > 0) {
     return { status: "invalid", errors, values, attempt };
