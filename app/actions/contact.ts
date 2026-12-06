@@ -1,5 +1,7 @@
 "use server";
 
+import { Resend } from "resend";
+
 export type ContactField = "name" | "email" | "message";
 export type ContactValues = Record<ContactField, string>;
 export type ContactErrors = Partial<Record<ContactField, string>>;
@@ -20,13 +22,18 @@ const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 // Назва пастки нейтральна й не схожа на поля контактів, щоб автозаповнення її не торкалося.
 const TRAP_FIELD = "x_check";
 
+const MAIL_FROM = "Портфоліо <onboarding@resend.dev>";
+// Пошта акаунта Resend: у тестовому режимі (відправник onboarding@resend.dev) Resend пропускає листи лише на неї.
+const MAIL_TO = "veronikamorozenko495@gmail.com";
+
 function read(formData: FormData, key: string): string {
   const value = formData.get(key);
   return typeof value === "string" ? value : "";
 }
 
 /**
- * Перевіряє поля заявки на сервері. Листа поки не надсилає: тільки валідація і відповідь про успіх.
+ * Перевіряє поля заявки на сервері й надсилає лист через Resend.
+ * Будь-який збій (немає ключа, виняток, error у відповіді Resend) повертає status "failure" з усім введеним.
  * Пробіли на початку й у кінці значень ігноруються при перевірці.
  */
 export async function submitContact(previous: ContactState, formData: FormData): Promise<ContactState> {
@@ -57,6 +64,23 @@ export async function submitContact(previous: ContactState, formData: FormData):
     return { status: "invalid", errors, values, attempt };
   }
 
-  // Тут буде надсилання листа (наступний крок).
+  try {
+    // Клієнт створюємо тут, а не на рівні файлу: ключ читається лише під час надсилання.
+    const resend = new Resend(process.env.RESEND_API_KEY);
+    const { error } = await resend.emails.send({
+      from: MAIL_FROM,
+      to: MAIL_TO,
+      replyTo: email,
+      // Переноси рядків у темі прибираємо, щоб ім'я не могло підмінити заголовки.
+      subject: `Заявка з сайту від ${name.replace(/[\r\n]+/g, " ")}`,
+      text: `Ім'я: ${name}\nПошта: ${email}\n\nПовідомлення:\n${message}`,
+    });
+    if (error) throw new Error(`${error.name}: ${error.message}`);
+  } catch (error) {
+    // Лише текст помилки, без ключа й без значень полів.
+    console.error("Contact form: sending failed:", error instanceof Error ? error.message : error);
+    return { status: "failure", errors: {}, values, attempt };
+  }
+
   return { status: "success", errors: {}, values, attempt };
 }

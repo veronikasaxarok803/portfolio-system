@@ -13,10 +13,10 @@ export default function Hero() {
           <span className="text-ink-muted">PORTFOLIO / VOL. 2026</span>
         </div>
 
-        <h1 className="font-display text-display-sm md:text-display">Veronika Haran</h1>
+        <h1 className="font-display text-display-sm lg:text-display">Veronika Haran</h1>
         <Divider />
 
-        <div className="flex flex-col justify-between gap-10 pt-2 lg:flex-row lg:gap-20">
+        <div className="flex flex-col justify-between gap-10 pt-2 lg:flex-row lg:gap-10 xl:gap-20">
           <div className="flex max-w-201 flex-col items-start gap-6">
             <h2 className="font-display text-heading">I design SaaS for store chains from brief to handoff</h2>
             <p className="max-w-188 font-body text-body text-ink-muted">

@@ -14,7 +14,7 @@ const initialState: ContactState = {
 
 const SUCCESS_TEXT = "Повідомлення надіслано. Відповім на вашу пошту протягом одного робочого дня.";
 const FAILURE_TEXT =
-  "Повідомлення не надіслалося через збій на сайті. Спробуйте ще раз або напишіть мені на vrok.nik7@gmail.com.";
+  "Повідомлення не надіслалося через збій на сайті. Спробуйте ще раз або напишіть мені на veronikamorozenko495@gmail.com.";
 
 const ids = {
   name: "contact-name",
@@ -62,7 +62,7 @@ export default function ContactForm() {
   const statusText = state.status === "success" ? SUCCESS_TEXT : state.status === "failure" ? FAILURE_TEXT : "";
 
   return (
-    <div className="contact-form rounded-card border border-ink bg-canvas p-6">
+    <div className="contact-form w-full max-w-170 rounded-card border border-ink bg-canvas p-6">
       <div role="status">
         {statusText && (
           <p className={`font-body text-body ${state.status === "failure" ? "mb-6 text-danger" : "text-ink"}`}>{statusText}</p>

@@ -19,7 +19,7 @@ export function PortraitCard({ image, imageAlt, name, role, priority = false, cl
   return (
     <figure className={`w-full max-w-85 flex-none rounded-card border border-ink ${className}`.trim()}>
       <div className="relative aspect-portrait w-full overflow-hidden">
-        <Image src={image} alt={imageAlt} fill priority={priority} sizes="340px" className="object-cover" />
+        <Image src={image} alt={imageAlt} fill priority={priority} sizes="(min-width: 1024px) 340px, 100vw" className="object-cover" />
       </div>
       <figcaption className="flex flex-col gap-2 bg-surface px-4 py-4 font-ui text-label">
         <span className="text-ink-muted">{name}</span>

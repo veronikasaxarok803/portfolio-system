@@ -24,7 +24,7 @@
   --text-display--letter-spacing: -8px;
   --text-display--font-weight: 700;
 
-  /* Вужча версія display для екранів до 768px: 146px не вміщується в 375px. */
+  /* Вужча версія display для екранів до 1024px: 146px у два рядки на 768px і не вміщується в 375px. */
   --text-display-sm: 72px;
   --text-display-sm--line-height: 1.04;
   --text-display-sm--letter-spacing: -4px;

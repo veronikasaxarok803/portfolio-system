@@ -28,8 +28,8 @@
 
 | Клас | Розмір | Жирність | Для чого |
 |---|---|---|---|
-| `text-display` | 146px | 700 | головний заголовок першого екрана (від 768px) |
-| `text-display-sm` | 72px | 700 | той самий заголовок на екранах до 768px: `text-display-sm md:text-display` |
+| `text-display` | 146px | 700 | головний заголовок першого екрана (від 1024px) |
+| `text-display-sm` | 72px | 700 | той самий заголовок на екранах до 1024px: `text-display-sm lg:text-display` |
 | `text-title` | 64px | 700 | заголовок секції |
 | `text-heading` | 44px | 700 | підзаголовок секції |
 | `text-subheading` | 28px | 700 | назва картки |
@@ -59,7 +59,7 @@
 | `WorkCard` | `title`, `description`, `image`, `imageAlt`, `href`; вся картка — посилання | default, hover, focus |
 | `PortraitCard` | `image`, `imageAlt`, `name`, `role`, `priority` | не інтерактивна |
 | `Signature` | `text`, `href` | default, focus |
-| `SectionMarker` | `index`, `children` | не інтерактивна |
+| `SectionMarker` | `index`, `children`, `tone` (`default`, `onAccent` для акцентного фону) | не інтерактивна |
 | `Card` | `index`, `title`, `children` (текст); заповнює висоту комірки | не інтерактивна |
 | `Divider` | `className` | не інтерактивна |
 
@@ -79,6 +79,13 @@
 - Ширини курсу в класах Tailwind: 375 — без префікса, 768 — `md:`, 1024 — `lg:`, 1440 — `xl:` (діє від 1280). `sm:` і `2xl:` не використовуємо.
 - Секції головної (`app/sections/`) — не компоненти системи: історій у Storybook вони не потребують. Кожна секція — окремий файл з `id` з `docs/homepage.md`.
 - Перед комітом: `npm run build` і `npm run lint`.
+
+## Форма заявки
+- Форма — `app/sections/contact-form.tsx`, серверна функція (Server Action) — `app/actions/contact.ts`: перевіряє поля й пастку для ботів, потім надсилає лист через Resend (`resend.emails.send()`, клієнт створюється всередині функції).
+- Ключ лежить у змінній `RESEND_API_KEY`: локально в `.env.local`, на Vercel в Environment Variables. У код ключ не записуємо.
+- Файли `.env*` не читаємо й не відкриваємо; вони в `.gitignore`, у Git не потрапляють.
+- Будь-який збій (немає ключа, виняток, error у відповіді Resend) показує повідомлення про збій над формою з усім введеним; помилка пишеться в `console.error` на сервері, без ключа.
+- Лист іде на `veronikamorozenko495@gmail.com`: це пошта акаунта Resend, а у тестовому режимі (відправник `onboarding@resend.dev`) Resend інших одержувачів не пропускає. Якщо знадобиться інша адреса, треба верифікувати домен у Resend і змінити `from` та `MAIL_TO` у `app/actions/contact.ts`. Та сама адреса стоїть у тексті про збій у `app/sections/contact-form.tsx`.
 
 ## Посилання
 - План сайту: `План сайту-портфоліо.md` у корені.

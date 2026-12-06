@@ -1,3 +1,4 @@
+import { SectionMarker } from "../components/SectionMarker";
 import ContactForm from "./contact-form";
 
 export default function Contact() {
@@ -5,7 +6,9 @@ export default function Contact() {
     <section id="contact" className="contact">
       <div className="container contact-grid">
         <div>
-          <p className="font-ui text-label">04 / LET’S MAKE SOMETHING GOOD</p>
+          <SectionMarker index="04" tone="onAccent">
+            LET’S MAKE SOMETHING GOOD
+          </SectionMarker>
           <h2 className="contact-title font-display text-title">
             Your next idea.
             <br />
