@@ -77,3 +77,28 @@ export async function getCase(slug: string): Promise<{ data: CaseData; preview: 
   };
   return { data, preview };
 }
+
+export type CaseCard = {
+  slug: string;
+  cover: string | null;
+  en: { title: string; summary: string; coverAlt: string };
+  uk: { title: string; summary: string; coverAlt: string };
+};
+
+/** Опубліковані кейси для карток на головній, у порядку назв. Чернетки сюди не потрапляють ніколи. */
+export async function getPublishedCases(): Promise<CaseCard[]> {
+  const all = await localReader.collections.cases.all();
+  return all
+    .filter(({ entry }) => !entry.draft)
+    .map(({ slug, entry }) => ({
+      slug,
+      cover: entry.cover,
+      en: { title: entry.title, summary: entry.summary, coverAlt: entry.coverAlt },
+      uk: {
+        title: entry.titleUk || entry.title,
+        summary: entry.summaryUk || entry.summary,
+        coverAlt: entry.coverAltUk || entry.coverAlt,
+      },
+    }))
+    .sort((a, b) => a.en.title.localeCompare(b.en.title));
+}

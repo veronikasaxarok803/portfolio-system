@@ -38,6 +38,10 @@ const en = {
     portraitName: "VERONIKA HARAN",
     portraitRole: "UI/UX DESIGNER",
   },
+  work: {
+    marker: "WORK",
+    heading: "Selected work",
+  },
   about: {
     marker: "ABOUT",
     heading: "A bit about me",
@@ -187,6 +191,10 @@ const uk: Dictionary = {
     portraitAlt: "Вероніка Гаран",
     portraitName: "ВЕРОНІКА ГАРАН",
     portraitRole: "UI/UX ДИЗАЙНЕРКА",
+  },
+  work: {
+    marker: "РОБОТИ",
+    heading: "Вибрані роботи",
   },
   about: {
     marker: "ПРО МЕНЕ",

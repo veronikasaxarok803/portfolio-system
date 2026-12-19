@@ -5,8 +5,8 @@ export type WorkCardProps = {
   title: string;
   /** Короткий опис в одне-два речення. */
   description: string;
-  /** Обкладинка. Імпортується з теки `assets`, наприклад `import cover from "@/assets/cover.png"`. */
-  image: StaticImageData;
+  /** Обкладинка: імпорт з теки `assets` (`import cover from "@/assets/cover.png"`) або шлях з `public`, як у кейсів Keystatic (`/images/cases/…`). */
+  image: StaticImageData | string;
   /** Опис обкладинки для скрінрідерів. Порожній рядок, якщо картинка суто декоративна. */
   imageAlt?: string;
   /** Адреса сторінки роботи: уся картка є посиланням. */

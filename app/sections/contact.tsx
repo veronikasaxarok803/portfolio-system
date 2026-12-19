@@ -25,7 +25,7 @@ export default function Contact() {
     <section id="contact" className="contact">
       <div className="container contact-grid">
         <div>
-          <SectionMarker index="04" tone="onAccent">
+          <SectionMarker index="05" tone="onAccent">
             {t.contact.marker}
           </SectionMarker>
           <h2 className="contact-title font-display text-title">

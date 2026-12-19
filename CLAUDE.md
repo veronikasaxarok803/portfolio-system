@@ -7,7 +7,7 @@
 Сайт-портфоліо UI/UX-дизайнерки Veronika Haran. Next.js (App Router) + React 19 + TypeScript, Tailwind CSS v4, oxlint, Storybook 10. Шрифти через `next/font` (`app/fonts.ts`). Публікується на Vercel.
 - `app/globals.css`, блок `@theme` — єдине джерело токенів (збігаються зі змінними Figma).
 - `app/components/` — компоненти й їхні історії (`*.stories.tsx`).
-- `app/sections/` — секції головної (`nav`, `hero`, `about`, `services`, `contact`, `footer`; id збігається з назвою), `app/sections.css` — їхні стилі.
+- `app/sections/` — секції головної (`nav`, `hero`, `work`, `about`, `services`, `contact`, `footer`; id збігається з назвою), `app/sections.css` — їхні стилі.
 - `assets/` — картинки (`forma-cover.png`, `portrait.webp`).
 
 ## Кольори
@@ -96,6 +96,7 @@
 - У превʼю кейс читається з `main` на GitHub (`createGitHubReader`), тож видно зміни до деплою; нові картинки йдуть через `app/api/preview/file`. Над шапкою — плашка `PreviewBanner` з кнопкою «Вийти з превʼю» (POST на `app/api/preview/end`).
 - Поза превʼю cookie не читаються, сторінки лишаються статичними. Логіка превʼю — в `app/lib/preview.ts`.
 - У `npm run dev` (локальне сховище Keystatic) превʼю показує чернетки з локальних файлів, без токена.
+- На головній секція `work` (`app/sections/work.tsx`) показує картки `WorkCard` опублікованих кейсів з обкладинкою; список читається під час збірки. `WorkCard` приймає обкладинку і як імпорт з `assets`, і як шлях з `public` (обкладинки кейсів).
 
 ## Форма заявки
 - Форма — `app/sections/contact-form.tsx`, серверна функція (Server Action) — `app/actions/contact.ts`: перевіряє поля й пастку для ботів, потім надсилає лист через Resend (`resend.emails.send()`, клієнт створюється всередині функції).

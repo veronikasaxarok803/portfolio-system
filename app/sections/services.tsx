@@ -13,7 +13,7 @@ export default function Services() {
         <Divider />
         <div className="flex flex-col gap-8 py-section">
           <div className="flex flex-col gap-8">
-            <SectionMarker index="03">{t.services.marker}</SectionMarker>
+            <SectionMarker index="04">{t.services.marker}</SectionMarker>
             <h2 className="font-display text-title">{t.services.heading}</h2>
           </div>
           <ol className="grid grid-cols-1 gap-6 lg:grid-cols-3">
