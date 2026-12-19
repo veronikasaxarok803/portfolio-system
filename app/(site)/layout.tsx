@@ -1,9 +1,9 @@
-import { inter, spaceGrotesk, ibmPlexMono } from "./fonts";
-import "./globals.css";
-import "./sections.css";
-import { LanguageProvider } from "./i18n/LanguageProvider";
-import Nav from "./sections/nav";
-import Footer from "./sections/footer";
+import { inter, spaceGrotesk, ibmPlexMono } from "../fonts";
+import "../globals.css";
+import "../sections.css";
+import { LanguageProvider } from "../i18n/LanguageProvider";
+import Nav from "../sections/nav";
+import Footer from "../sections/footer";
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
