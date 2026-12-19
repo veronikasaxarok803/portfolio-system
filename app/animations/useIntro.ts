@@ -13,7 +13,10 @@ import { gsap, useGSAP } from "@/app/lib/gsap";
   Чого на сторінці немає, те пропускається. Час кожного кроку фіксований, тож увесь вихід
   закінчується до 1,5 с за будь-якої кількості слів і кнопок.
 
-  До старту елементи сховані в CSS (app/sections.css, блок «Перший екран»), тому екран не блимає.
+  Хто вимкнув анімації в системі (prefers-reduced-motion: reduce), бачить той самий порядок і час,
+  але лише плавне проявлення: без зсувів, без обрізки фото.
+
+  До старту елементи сховані в CSS (app/sections.css, блок «Поява»), тому екран не блимає.
 */
 
 /** Коли починається кожен крок і скільки триває, у секундах. Останній крок закінчується на 1,3 с. */
@@ -27,16 +30,21 @@ const STEPS = {
 
 const EASE = "power3.out";
 
+/** Звичайний режим і режим «зменшити рух» (у ньому лише проявлення, без руху). */
+const MOTION = { full: "(prefers-reduced-motion: no-preference)", reduced: "(prefers-reduced-motion: reduce)" };
+
 /** Запускає появу першого екрана в межах `scope` (корінь секції) один раз, коли сторінка відкривається. */
 export function useIntro(scope: RefObject<HTMLElement | null>) {
   useGSAP(
     () => {
       const mm = gsap.matchMedia();
 
-      // Хто попросив систему зменшити рух, бачить сторінку одразу: CSS у цьому разі нічого не ховає.
-      mm.add("(prefers-reduced-motion: no-preference)", (context) => {
+      mm.add(MOTION, (context) => {
         const root = scope.current;
         if (!root) return;
+        // У режимі «зменшити рух» зсув 0: елементи лише проявляються.
+        const full = Boolean(context.conditions?.full);
+        const shift = (value: number) => (full ? value : 0);
         const all = (selector: string) => Array.from(root.querySelectorAll<HTMLElement>(selector));
 
         const build = () => {
@@ -56,28 +64,30 @@ export function useIntro(scope: RefObject<HTMLElement | null>) {
           });
 
           if (marker.length) {
-            tl.fromTo(marker, { autoAlpha: 0, y: 12 }, { autoAlpha: 1, y: 0, duration: STEPS.marker.duration }, STEPS.marker.at);
+            tl.fromTo(marker, { autoAlpha: 0, y: shift(12) }, { autoAlpha: 1, y: 0, duration: STEPS.marker.duration }, STEPS.marker.at);
           }
           if (words.length) {
             tl.fromTo(
               words,
-              { autoAlpha: 0, yPercent: 40 },
+              { autoAlpha: 0, yPercent: shift(40) },
               { autoAlpha: 1, yPercent: 0, duration: STEPS.heading.duration, stagger: { amount: STEPS.heading.stagger } },
               STEPS.heading.at,
             );
           }
-          if (photos.length) {
+          if (photos.length && full) {
             tl.fromTo(
               photos,
               { autoAlpha: 1, clipPath: "inset(0% 0% 100% 0%)" },
               { clipPath: "inset(0% 0% 0% 0%)", duration: STEPS.photo.duration, ease: "power2.inOut" },
               STEPS.photo.at,
             );
+          } else if (photos.length) {
+            tl.fromTo(photos, { autoAlpha: 0 }, { autoAlpha: 1, duration: STEPS.photo.duration }, STEPS.photo.at);
           }
           if (texts.length) {
             tl.fromTo(
               texts,
-              { autoAlpha: 0, y: 16 },
+              { autoAlpha: 0, y: shift(16) },
               { autoAlpha: 1, y: 0, duration: STEPS.text.duration, stagger: { amount: STEPS.text.stagger } },
               STEPS.text.at,
             );
@@ -85,7 +95,7 @@ export function useIntro(scope: RefObject<HTMLElement | null>) {
           if (buttons.length) {
             tl.fromTo(
               buttons,
-              { autoAlpha: 0, y: 16 },
+              { autoAlpha: 0, y: shift(16) },
               { autoAlpha: 1, y: 0, duration: STEPS.actions.duration, stagger: { amount: STEPS.actions.stagger } },
               STEPS.actions.at,
             );

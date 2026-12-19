@@ -15,6 +15,9 @@ import { useLanguage } from "../i18n/LanguageProvider";
   Кожен елемент з'являється один раз, коли його верх доходить до 85% висоти екрана.
   Фото (тут і на першому екрані, data-intro="photo") ще й трохи зсуваються за скролом.
 
+  Хто вимкнув анімації в системі (prefers-reduced-motion: reduce), бачить ту саму появу один раз і в тому
+  самому порядку, але лише як плавне проявлення: без зсувів, без малювання ліній, без обрізки й руху фото.
+
   До старту елементи сховані в CSS (app/sections.css, блок «Поява»), тому нічого не блимає.
 */
 
@@ -38,6 +41,9 @@ const PARALLAX_SCALE = 1.15;
  */
 const PHOTO_IMG = 'img[data-nimg="fill"]';
 
+/** Звичайний режим і режим «зменшити рух» (у ньому лише проявлення, без руху). */
+const MOTION = { full: "(prefers-reduced-motion: no-preference)", reduced: "(prefers-reduced-motion: reduce)" };
+
 const HIDDEN_CLIP = "inset(0% 0% 100% 0%)";
 const SHOWN_CLIP = "inset(0% 0% 0% 0%)";
 
@@ -49,10 +55,12 @@ export function useReveal(scope: RefObject<HTMLElement | null>) {
     () => {
       const mm = gsap.matchMedia();
 
-      // Хто попросив систему зменшити рух, бачить усе одразу: CSS у цьому разі нічого не ховає.
-      mm.add("(prefers-reduced-motion: no-preference)", (context) => {
+      mm.add(MOTION, (context) => {
         const root = scope.current;
         if (!root) return;
+        // У режимі «зменшити рух» зсув 0: елементи лише проявляються.
+        const full = Boolean(context.conditions?.full);
+        const shift = (value: number) => (full ? value : 0);
         const all = (selector: string, from: ParentNode = root) => Array.from(from.querySelectorAll<HTMLElement>(selector));
         const once = (trigger: Element) => ({ trigger, start: START, once: true });
 
@@ -63,7 +71,7 @@ export function useReveal(scope: RefObject<HTMLElement | null>) {
             if (!words.length) continue;
             gsap.fromTo(
               words,
-              { autoAlpha: 0, yPercent: 60 },
+              { autoAlpha: 0, yPercent: shift(60) },
               {
                 autoAlpha: 1,
                 yPercent: 0,
@@ -77,27 +85,35 @@ export function useReveal(scope: RefObject<HTMLElement | null>) {
           }
 
           for (const line of all('[data-reveal="line"]')) {
-            gsap.fromTo(
-              line,
-              { autoAlpha: 1, scaleX: 0, transformOrigin: "left center" },
-              { scaleX: 1, duration: 0.8, ease: "power3.inOut", clearProps: "transform", scrollTrigger: once(line) },
-            );
+            if (full) {
+              gsap.fromTo(
+                line,
+                { autoAlpha: 1, scaleX: 0, transformOrigin: "left center" },
+                { scaleX: 1, duration: 0.8, ease: "power3.inOut", clearProps: "transform", scrollTrigger: once(line) },
+              );
+            } else {
+              gsap.fromTo(line, { autoAlpha: 0 }, { autoAlpha: 1, duration: DURATION, ease: EASE, scrollTrigger: once(line) });
+            }
           }
 
           for (const text of all('[data-reveal="text"]')) {
             gsap.fromTo(
               text,
-              { autoAlpha: 0, y: SHIFT },
+              { autoAlpha: 0, y: shift(SHIFT) },
               { autoAlpha: 1, y: 0, duration: DURATION, ease: EASE, clearProps: "transform", scrollTrigger: once(text) },
             );
           }
 
           for (const photo of all('[data-reveal="photo"]')) {
-            gsap.fromTo(
-              photo,
-              { autoAlpha: 1, clipPath: HIDDEN_CLIP },
-              { clipPath: SHOWN_CLIP, duration: 0.8, ease: "power3.inOut", clearProps: "clipPath", scrollTrigger: once(photo) },
-            );
+            if (full) {
+              gsap.fromTo(
+                photo,
+                { autoAlpha: 1, clipPath: HIDDEN_CLIP },
+                { clipPath: SHOWN_CLIP, duration: 0.8, ease: "power3.inOut", clearProps: "clipPath", scrollTrigger: once(photo) },
+              );
+            } else {
+              gsap.fromTo(photo, { autoAlpha: 0 }, { autoAlpha: 1, duration: DURATION, ease: EASE, scrollTrigger: once(photo) });
+            }
           }
 
           for (const list of all('[data-reveal="items"]')) {
@@ -105,8 +121,9 @@ export function useReveal(scope: RefObject<HTMLElement | null>) {
             gsap.set(list, { visibility: "visible" });
             if (!items.length) continue;
             // Рамка фото в картці: батьківський блок картинки next/image (у нього overflow: hidden).
-            const frames = items.flatMap((item) => all(PHOTO_IMG, item).map((img) => img.parentElement as HTMLElement));
-            gsap.set(items, { autoAlpha: 0, y: SHIFT });
+            // У режимі «зменшити рух» фото не розкривається: картка проявляється цілком.
+            const frames = full ? items.flatMap((item) => all(PHOTO_IMG, item).map((img) => img.parentElement as HTMLElement)) : [];
+            gsap.set(items, { autoAlpha: 0, y: shift(SHIFT) });
             if (frames.length) gsap.set(frames, { clipPath: HIDDEN_CLIP });
 
             // Картки, що увійшли в екран разом (один ряд), виходять по черзі; наступний ряд — коли до нього догорнули.
@@ -129,7 +146,8 @@ export function useReveal(scope: RefObject<HTMLElement | null>) {
           }
 
           // Фото трохи рухаються за скролом: картинка зсувається всередині своєї рамки.
-          const parallax = all(`[data-reveal="photo"] ${PHOTO_IMG}, [data-reveal="items"] ${PHOTO_IMG}, [data-intro="photo"] ${PHOTO_IMG}`);
+          // У режимі «зменшити рух» фото стоять на місці.
+          const parallax = !full ? [] : all(`[data-reveal="photo"] ${PHOTO_IMG}, [data-reveal="items"] ${PHOTO_IMG}, [data-intro="photo"] ${PHOTO_IMG}`);
           for (const img of parallax) {
             gsap.fromTo(
               img,

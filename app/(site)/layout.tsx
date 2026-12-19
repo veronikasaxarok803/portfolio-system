@@ -2,6 +2,7 @@ import { inter, spaceGrotesk, ibmPlexMono } from "../fonts";
 import "../globals.css";
 import "../sections.css";
 import { LanguageProvider } from "../i18n/LanguageProvider";
+import { PageTransition } from "../animations/PageTransition";
 import Nav from "../sections/nav";
 import Footer from "../sections/footer";
 import PreviewBar from "../sections/preview-bar";
@@ -16,7 +17,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
         <LanguageProvider>
           {preview.mode === "off" ? null : <PreviewBar expired={preview.mode === "expired"} />}
           <Nav />
-          {children}
+          <PageTransition>{children}</PageTransition>
           <Footer />
         </LanguageProvider>
       </body>
