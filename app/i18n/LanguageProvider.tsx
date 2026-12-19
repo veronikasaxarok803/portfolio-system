@@ -60,7 +60,8 @@ export function LanguageProvider({ children }: { children: ReactNode }) {
 
   return (
     <LanguageContext.Provider value={value}>
-      <title>{title}</title>
+      {/* Сторінка кейсу ставить свій заголовок вкладки (назва кейсу), тому тут його не дублюємо. */}
+      {page.startsWith("/cases/") ? null : <title>{title}</title>}
       {children}
     </LanguageContext.Provider>
   );

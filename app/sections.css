@@ -56,6 +56,35 @@
   color: var(--color-ink-muted);
 }
 
+/* Текст кейсу з Keystatic (Markdoc): заголовки, абзаци, списки й картинки без класів */
+.case-body > * + * {
+  margin-top: 16px;
+}
+
+.case-body h2 {
+  margin-top: 32px;
+  font-family: var(--font-space-grotesk), sans-serif;
+  font-size: var(--text-heading);
+  line-height: var(--text-heading--line-height);
+  letter-spacing: var(--text-heading--letter-spacing);
+  font-weight: var(--text-heading--font-weight);
+}
+
+.case-body h3 {
+  margin-top: 32px;
+  font-family: var(--font-space-grotesk), sans-serif;
+  font-size: var(--text-subheading);
+  line-height: var(--text-subheading--line-height);
+  letter-spacing: var(--text-subheading--letter-spacing);
+  font-weight: var(--text-subheading--font-weight);
+}
+
+.case-body ul { list-style: disc; padding-left: 24px; }
+.case-body ol { list-style: decimal; padding-left: 24px; }
+.case-body a { text-decoration: underline; }
+.case-body a:focus-visible { outline: 2px solid var(--color-ink); outline-offset: 2px; }
+.case-body img { max-width: 100%; height: auto; border: 1px solid var(--color-line); }
+
 /* md: 768 */
 @media (min-width: 768px) {
   .nav-bar { padding-top: 24px; }

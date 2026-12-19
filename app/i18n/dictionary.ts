@@ -6,6 +6,17 @@ const en = {
   title: "Veronika Haran — UI/UX Designer",
   titleAbout: "About me — Veronika Haran",
   titleContact: "Contact — Veronika Haran",
+  preview: {
+    label: "PREVIEW",
+    text: "You're seeing drafts and changes that aren't on the live site yet.",
+    expired: "Preview session has ended. Open the case from Keystatic again to see drafts.",
+    exit: "Exit preview",
+  },
+  casePage: {
+    marker: "CASE",
+    draftMarker: "DRAFT",
+    titleSuffix: "Veronika Haran",
+  },
   nav: {
     ariaLabel: "Main",
     menu: "Menu",
@@ -145,6 +156,17 @@ const uk: Dictionary = {
   title: "Вероніка Гаран — UI/UX дизайнерка",
   titleAbout: "Про мене — Вероніка Гаран",
   titleContact: "Контакти — Вероніка Гаран",
+  preview: {
+    label: "ПРЕВʼЮ",
+    text: "Ви бачите чернетки й зміни, яких ще немає на сайті.",
+    expired: "Сесія превʼю завершилась. Щоб побачити чернетки, відкрийте кейс з Keystatic ще раз.",
+    exit: "Вийти з превʼю",
+  },
+  casePage: {
+    marker: "КЕЙС",
+    draftMarker: "ЧЕРНЕТКА",
+    titleSuffix: "Вероніка Гаран",
+  },
   nav: {
     ariaLabel: "Головна навігація",
     menu: "Меню",

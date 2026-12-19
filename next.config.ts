@@ -8,6 +8,11 @@ const nextConfig: NextConfig = {
   skipTrailingSlashRedirect: true,
   // Keystatic у dev відкриває адмінку на 127.0.0.1 (так вимагає OAuth GitHub App).
   allowedDevOrigins: ["127.0.0.1"],
+  // Сторінка кейсу читає content/cases під час запиту (адреси, яких не було на збірці), тому файли кейсів
+  // мають потрапити в серверну функцію на Vercel.
+  outputFileTracingIncludes: {
+    "/cases/[slug]": ["./content/cases/**/*"],
+  },
 };
 
 export default nextConfig;

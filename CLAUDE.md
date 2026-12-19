@@ -60,6 +60,7 @@
 | `PortraitCard` | `image`, `imageAlt`, `name`, `role`, `priority` | не інтерактивна |
 | `LanguageSwitch` | `value` (`en`/`uk`), `onChange`, `ariaLabel`, `names` | default, hover, focus, активна мова |
 | `Signature` | `text`, `href` (через `Link`), `current` (`aria-current="page"`) | default, focus |
+| `PreviewBanner` | `label`, `text`, `exitLabel`, `action` (куди POST-форма виходу, за замовчуванням `/api/preview/end/`) | кнопка: default, hover, focus |
 | `SectionMarker` | `index`, `children`, `tone` (`default`, `onAccent` для акцентного фону) | не інтерактивна |
 | `Card` | `index`, `title`, `children` (текст); заповнює висоту комірки | не інтерактивна |
 | `Divider` | `className` | не інтерактивна |
@@ -87,6 +88,14 @@
 - Перший показ завжди англійський; вибір зберігається в `localStorage` (ключ `lang`), перемикач `LanguageSwitch` стоїть у `app/sections/nav.tsx`. Змінюються `<html lang>` і заголовок вкладки.
 - Українською звертаємося на «ви». Помилки сервера повертаються кодами (`ContactErrorCode`), текст бере форма зі словника. Лист на пошту завжди англійською.
 - Новий текст додаємо в обидві мови одразу.
+
+## Кейси й превʼю чернеток
+- Кейси редагуються в Keystatic (`keystatic.config.ts`, колекція `cases`, файли в `content/cases/`), сторінка кейсу — `app/(site)/cases/[slug]/page.tsx`, вигляд — `app/sections/case-view.tsx`, читання — `app/lib/cases.ts`.
+- Прапорець «Чернетка» (`draft`) за замовчуванням увімкнений: кейс без нього не видно відвідувачам (404). Щоб опублікувати, прапорець знімають, і кейс з'являється після нового деплою.
+- Превʼю: кнопка превʼю в адмінці (`previewUrl` колекції) веде на `app/api/preview/start`, той перевіряє токен з cookie `keystatic-gh-access-token` (право запису в репозиторій) і вмикає Draft Mode Next.js. Окремого токена GitHub немає.
+- У превʼю кейс читається з `main` на GitHub (`createGitHubReader`), тож видно зміни до деплою; нові картинки йдуть через `app/api/preview/file`. Над шапкою — плашка `PreviewBanner` з кнопкою «Вийти з превʼю» (POST на `app/api/preview/end`).
+- Поза превʼю cookie не читаються, сторінки лишаються статичними. Логіка превʼю — в `app/lib/preview.ts`.
+- У `npm run dev` (локальне сховище Keystatic) превʼю показує чернетки з локальних файлів, без токена.
 
 ## Форма заявки
 - Форма — `app/sections/contact-form.tsx`, серверна функція (Server Action) — `app/actions/contact.ts`: перевіряє поля й пастку для ботів, потім надсилає лист через Resend (`resend.emails.send()`, клієнт створюється всередині функції).

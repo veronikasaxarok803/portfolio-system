@@ -27,12 +27,21 @@ export default config({
       path: "content/cases/*",
       format: { contentField: "content" },
       entryLayout: "content",
+      // Кнопка превʼю в адмінці: вмикає режим превʼю і відкриває кейс на сайті (app/api/preview/start).
+      previewUrl: "/api/preview/start/?to=/cases/{slug}/",
       schema: {
         title: fields.slug({
           name: { label: "Назва (EN)" },
           slug: { label: "Адреса (slug)" },
         }),
         titleUk: fields.text({ label: "Назва (UA)" }),
+        // Чернетку бачить лише та, хто відкрила її з адмінки (режим превʼю); відвідувачі — ні.
+        // За замовчуванням увімкнено: новий кейс і кейси без цього поля не з'являються на сайті самі.
+        draft: fields.checkbox({
+          label: "Чернетка",
+          description: "Поки увімкнено, кейс видно тільки в превʼю з адмінки.",
+          defaultValue: true,
+        }),
         summary: fields.text({ label: "Короткий опис (EN)", multiline: true }),
         summaryUk: fields.text({
           label: "Короткий опис (UA)",
