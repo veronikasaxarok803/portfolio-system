@@ -17,7 +17,7 @@ export type NavigationProps = {
   ariaLabel?: string;
   /** Текст кнопки, в яку меню згортається на вузькому екрані. */
   menuLabel?: string;
-  /** Необов'язкова дія в кінці меню, наприклад кнопка-посилання «Write to me». */
+  /** Необов'язкова дія в кінці меню, наприклад кнопка-посилання «Text me». */
   action?: ReactNode;
   className?: string;
 };

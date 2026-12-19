@@ -19,7 +19,7 @@ export type ButtonProps = Omit<ButtonHTMLAttributes<HTMLButtonElement>, "disable
 };
 
 /**
- * Кнопка дизайн-системи. Два варіанти, два розміри, стани default, hover, focus і disabled.
+ * Кнопка дизайн-системи. Два варіанти, два розміри, стани default, hover, focus, натискання (active) і disabled.
  * Вимкнена кнопка лишається доступною з клавіатури: використовується `aria-disabled`, а не атрибут `disabled`.
  */
 export function Button({

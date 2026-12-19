@@ -4,7 +4,7 @@
 - Уся робота йде в гілці `main`. Нових гілок не створюй, поки користувачка прямо не попросить.
 
 ## Проєкт і стек
-Сайт-портфоліо UI/UX-дизайнерки Veronika Haran. Next.js (App Router) + React 19 + TypeScript, Tailwind CSS v4, oxlint, Storybook 10. Шрифти через `next/font` (`app/fonts.ts`). Публікується на Vercel.
+Сайт-портфоліо UI/UX-дизайнерки Veronika Haran. Next.js (App Router) + React 19 + TypeScript, Tailwind CSS v4, GSAP (анімації), oxlint, Storybook 10. Шрифти через `next/font` (`app/fonts.ts`). Публікується на Vercel.
 - `app/globals.css`, блок `@theme` — єдине джерело токенів (збігаються зі змінними Figma).
 - `app/components/` — компоненти й їхні історії (`*.stories.tsx`).
 - `app/sections/` — секції головної (`nav`, `hero`, `work`, `about`, `services`, `contact`, `footer`; id збігається з назвою), `app/sections.css` — їхні стилі.
@@ -52,11 +52,11 @@
 
 | Компонент | Варіанти / props | Стани |
 |---|---|---|
-| `Button` | `variant`: `primary`, `secondary`; `size`: `md`, `lg`; `disabled`, `disabledReason` | default, hover, focus, disabled |
-| `LinkButton` | як `Button` + `href`, `arrow` (↗) | default, hover, focus |
-| `FormField` | `label`, `error`, `errorText`, `errorPrefix` (прихований префікс, «Error:»), `multiline`, `id` (власний, помилка має `{id}-error`), `disabled`, будь-які props `<input>`, зокрема `autoComplete` | default, hover, focus, заповнене, помилка, disabled |
+| `Button` | `variant`: `primary`, `secondary`; `size`: `md`, `lg`; `disabled`, `disabledReason` | default, hover, focus, натискання, disabled |
+| `LinkButton` | як `Button` + `href`, `arrow` (↗) | default, hover, focus, натискання |
+| `FormField` | `label`, `error`, `errorText`, `errorPrefix` (прихований префікс, «Error:»), `multiline`, `id` (власний, помилка має `{id}-error`), `disabled`, будь-які props `<input>`, зокрема `autoComplete` | default, hover, focus, натискання, заповнене, помилка, disabled |
 | `Navigation` | `items`, `action`, `menuLabel`, `ariaLabel`; поточну сторінку визначає сама через `usePathname` (`aria-current="page"`); ряд від 1024px (`lg:`), на вужчих (375, 768) кнопка-розкриття з `aria-expanded` і `aria-controls`; поле натискання кнопки й пунктів меню не менше 44×44 px | пункт: default, hover, focus, активний |
-| `WorkCard` | `title`, `description`, `image`, `imageAlt`, `href`; вся картка — посилання | default, hover, focus |
+| `WorkCard` | `title`, `description`, `image`, `imageAlt`, `href`; вся картка — посилання | default, hover (межа, фото 105%, підкреслення), focus, натискання |
 | `PortraitCard` | `image`, `imageAlt`, `name`, `role`, `priority` | не інтерактивна |
 | `LanguageSwitch` | `value` (`en`/`uk`), `onChange`, `ariaLabel`, `names` | default, hover, focus, активна мова |
 | `Signature` | `text`, `href` (через `Link`), `current` (`aria-current="page"`) | default, focus |
@@ -74,7 +74,7 @@
 - Довільні значення в квадратних дужках заборонені: `p-[13px]`, `h-[150px]`, `text-[#e94a22]`.
 - Нові кольори не додаємо. Потрібен інший колір — спершу запитай користувачку.
 - Спершу використовуй готові компоненти, новий створюй, лише якщо жоден не підходить.
-- Кожен інтерактивний елемент має стани default, hover, focus і disabled; поле форми ще й помилку. Focus: `focus-visible:outline-2 focus-visible:outline-ink`.
+- Кожен інтерактивний елемент має стани default, hover, focus, натискання (`active:`) і disabled; поле форми ще й помилку. Стани робимо класами Tailwind, не GSAP: плавний перехід 150–300 мс (`transition duration-200 ease-out`, для збільшення фото `duration-300`), стискання при натисканні (`active:scale-98`, картки `scale-99`) і збільшення фото — лише з `motion-safe:`. Hover і натискання вимкненого елемента не спрацьовують (`not-aria-disabled:`). Focus: `focus-visible:outline-2 focus-visible:outline-ink`.
 - Вимкнену кнопку робимо через `aria-disabled` (не атрибут `disabled`), з поясненням у `disabledReason`.
 - Картинки лежать в `assets/` і імпортуються в код (`import cover from "@/assets/forma-cover.png"`).
 - Після змін у компоненті оновлюй його історію (`*.stories.tsx`) і документацію в Storybook.
@@ -82,6 +82,21 @@
 - Секції головної (`app/sections/`) — не компоненти системи: історій у Storybook вони не потребують. Кожна секція — окремий файл з `id` з `docs/homepage.md`.
 - Шапка і футер — лише в `app/(site)/layout.tsx` (кореневий layout сайту), сторінки їх не повторюють. Адмінка Keystatic (`/keystatic`) має власний кореневий layout `app/keystatic/layout.tsx`, без шапки, футера й стилів сайту. Нові сторінки сайту кладемо в `app/(site)/`.
 - Перед комітом: `npm run build` і `npm run lint`.
+
+## Анімації (GSAP)
+- Для анімацій використовуємо тільки GSAP (`gsap` + `@gsap/react`). Інших бібліотек анімацій (Framer Motion, AOS тощо) і CSS-анімацій появи не додаємо. Hover і focus елементів лишаються на класах Tailwind.
+- Підключення — `app/lib/gsap.ts`: там один раз реєструються плагіни (`useGSAP`, `ScrollTrigger`). Імпортуємо тільки звідти: `import { gsap, ScrollTrigger, useGSAP } from "@/app/lib/gsap"`, не з пакета `gsap` напряму. Новий плагін спершу реєструємо в цьому файлі.
+- Анімація живе в тій секції, яку анімує (`app/sections/*.tsx`, клієнтський компонент з `"use client"`): ref на кореневий елемент секції і `useGSAP(() => { … }, { scope: ref })`. `useEffect` для GSAP не використовуємо; код GSAP поза `useGSAP` не запускаємо (на сервері GSAP не працює).
+- Якщо той самий рух потрібен у кількох секціях, виносимо його в хук у `app/animations/` і викликаємо із секцій.
+- Компоненти дизайн-системи (`app/components/`) анімацій не містять: рух задає секція, у якій компонент стоїть.
+- Поява при скролі: хук `useReveal(ref)` з `app/animations/useReveal.ts` у кожній секції сторінки (крім першої, де працює `useIntro`; там `useReveal` теж викликається, щоб фото рухалось за скролом). Елементи позначаємо атрибутом `data-reveal`: `heading` (заголовок секції, текст у `<Words text={…} />`, слова по черзі), `line` (обгортка `Divider`, малюється зліва направо), `text` (мітка, абзац, кнопка, посилання: виїжджає знизу), `items` (список чи сітка: дочірні елементи виходять по черзі, рядами, фото в картці розкривається), `photo` (окреме фото, розкривається згори вниз). Кожен елемент з'являється один раз, коли його верх доходить до 85% висоти екрана; одна поява триває 0,7–0,8 с. Фото next/image з `fill` (у `photo`, `items` і `data-intro="photo"`) ще й трохи зсуваються за скролом. Числа (тривалість, зсув, паузи) — константи на початку `useReveal.ts`.
+- Новий блок секції одразу позначаємо `data-reveal`, а секція викликає `useReveal(ref)` з ref на `<section>`. Компонент дизайн-системи загортаємо в `<div data-reveal="…">`; `LinkButton` і `Link` передають атрибут самі.
+- Анімуємо тільки `opacity`, трансформації (`y`, `x`, `scale`) і `clip-path` (розкриття фото), не `top`, `height`, `margin`.
+- Повага до `prefers-reduced-motion`: анімації появи запускаємо всередині `gsap.matchMedia()` з умовою `(prefers-reduced-motion: no-preference)`; для решти користувачів контент просто видно одразу.
+- Контент не ховаємо класами (`opacity-0`, `invisible`): початковий стан задає GSAP (`gsap.fromTo`). Єдиний виняток — елементи з `data-intro` і `data-reveal` (нижче): їх ховає CSS до старту, лише коли JavaScript увімкнено й рух не зменшено, тож без JavaScript сайт лишається читабельним.
+- Поява першого екрана: хук `useIntro(ref)` з `app/animations/useIntro.ts`, викликається в першій секції сторінки (`hero`, `about-intro`, `contact-intro`, `case-view`). Елементи позначаємо атрибутом `data-intro`: `marker` (мітка), `heading` (заголовок, текст загорнутий в `<Words text={…} />` з `app/animations/Words.tsx`, слова з'являються по черзі), `text` (текст і лінія), `actions` (обгортка кнопок), `photo` (фото, розкривається згори вниз). Чого немає, те пропускається; увесь вихід триває до 1,3 с. Компонент дизайн-системи не позначаємо напряму: загортаємо його в `<div data-intro="…">` у секції.
+- Щоб нічого не блимало, у `app/sections.css` (блок «Поява») елементи `[data-intro]` і `[data-reveal]` сховані до старту, із запобіжником: через 3 с вони з'являються, навіть якщо скрипт не спрацював. Нові секції отримують ті самі хуки й атрибути, окремого CSS не пишемо.
+- Довідка: скіли GSAP у `.claude/skills/gsap-*` (`gsap-react`, `gsap-scrolltrigger`, `gsap-timeline`, `gsap-core`, `gsap-performance`).
 
 ## Мови (EN/UA)
 - Усі тексти сайту лежать в `app/i18n/dictionary.ts` двома мовами (`en`, `uk`) з однаковими ключами; у секціях тексти не пишемо, беремо через `const { t } = useLanguage()` з `app/i18n/LanguageProvider.tsx`.

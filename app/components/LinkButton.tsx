@@ -14,7 +14,7 @@ export type LinkButtonProps = AnchorHTMLAttributes<HTMLAnchorElement> & {
 
 /**
  * Кнопка-посилання: вигляд Button, але це `<a>`, тож працює як перехід (сторінка або якір).
- * Стани: default, hover, focus (контур для клавіатури).
+ * Стани: default, hover, focus (контур для клавіатури), натискання (active). Переходи 200 мс, як у Button.
  */
 export function LinkButton({
   variant = "primary",

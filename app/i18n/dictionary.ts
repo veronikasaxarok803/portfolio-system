@@ -23,7 +23,7 @@ const en = {
     about: "ABOUT",
     services: "SERVICES",
     contact: "CONTACT",
-    writeToMe: "WRITE TO ME",
+    writeToMe: "TEXT ME",
   },
   language: { label: "Language", en: "English", uk: "Ukrainian" },
   hero: {
@@ -32,7 +32,7 @@ const en = {
     name: "Veronika Haran",
     heading: "I design SaaS for store chains from brief to handoff",
     text: "I agree each task with the manager, get approval and hand designs to developers. One of the company's products is fully my design.",
-    write: "WRITE TO ME",
+    write: "TEXT ME",
     help: "HOW I CAN HELP",
     portraitAlt: "Veronika Haran",
     portraitName: "VERONIKA HARAN",
@@ -76,7 +76,7 @@ const en = {
     cta: {
       marker: "CONTACT",
       text: "I'm looking for a remote middle UI/UX designer role. Write to me if your team has one.",
-      button: "Write to me",
+      button: "Text me",
     },
   },
   contactPage: {

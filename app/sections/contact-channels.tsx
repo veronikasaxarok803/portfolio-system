@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { useReveal } from "../animations/useReveal";
 import { Button } from "../components/Button";
 import { Divider } from "../components/Divider";
 import { LinkButton } from "../components/LinkButton";
@@ -33,6 +34,8 @@ function copyWithSelection(text: string) {
 export default function ContactChannels() {
   const { t } = useLanguage();
   const c = t.contactPage.channels;
+  const ref = useRef<HTMLElement>(null);
+  useReveal(ref);
   const [copy, setCopy] = useState<CopyState>("idle");
   const timer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
 
@@ -52,12 +55,16 @@ export default function ContactChannels() {
   const copyLabel = copy === "copied" ? c.copied : copy === "failed" ? c.copyFailed : c.copy;
 
   return (
-    <section id="contact-channels" className="bg-canvas text-ink">
+    <section ref={ref} id="contact-channels" className="bg-canvas text-ink">
       <div className="container">
-        <Divider />
+        <div data-reveal="line">
+          <Divider />
+        </div>
         <div className="flex flex-col gap-8 py-section">
-          <SectionMarker index="02">{c.marker}</SectionMarker>
-          <div className="flex flex-col gap-6 lg:flex-row lg:flex-wrap lg:items-center">
+          <div data-reveal="text">
+            <SectionMarker index="02">{c.marker}</SectionMarker>
+          </div>
+          <div data-reveal="items" className="flex flex-col gap-6 lg:flex-row lg:flex-wrap lg:items-center">
             <a
               href={`mailto:${EMAIL}`}
               className="font-body text-body text-ink underline outline-offset-2 hover:text-ink-muted focus-visible:outline-2 focus-visible:outline-ink"

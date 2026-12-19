@@ -64,7 +64,7 @@ export default function ContactForm() {
   };
 
   return (
-    <div className="contact-form w-full max-w-170 rounded-card border border-ink bg-canvas p-6">
+    <div data-reveal="text" className="contact-form w-full max-w-170 rounded-card border border-ink bg-canvas p-6">
       <div role="status">
         {statusText && (
           <p className={`font-body text-body ${state.status === "failure" ? "mb-6 text-danger" : "text-ink"}`}>{statusText}</p>
@@ -72,7 +72,7 @@ export default function ContactForm() {
       </div>
 
       {state.status !== "success" && (
-        <form action={formAction} noValidate className="flex flex-col gap-6">
+        <form data-reveal="items" action={formAction} noValidate className="flex flex-col gap-6">
           {hasErrors && (
             <section
               ref={summaryRef}

@@ -15,12 +15,14 @@ export type FormFieldProps = Omit<InputHTMLAttributes<HTMLInputElement>, "size">
   multiline?: boolean;
 };
 
+// Стани змінюються плавно, за 200 мс: межа темнішає при наведенні, у фокусі й при натисканні поле стає світлішим (canvas).
 const fieldBase =
-  "w-full rounded-control border bg-surface px-4 py-3 font-body text-body text-ink transition-colors " +
+  "w-full rounded-control border bg-surface px-4 py-3 font-body text-body text-ink transition duration-200 ease-out " +
+  "enabled:focus:bg-canvas enabled:active:bg-canvas " +
   "placeholder:text-ink-muted outline-offset-2 focus-visible:outline-2 focus-visible:outline-ink " +
   "disabled:cursor-not-allowed disabled:border-line disabled:bg-canvas disabled:text-ink-muted";
 
-const borderDefault = "border-ink-muted enabled:hover:border-ink data-filled:border-ink";
+const borderDefault = "border-ink-muted enabled:hover:border-ink enabled:focus:border-ink enabled:active:border-ink data-filled:border-ink";
 const borderError = "border-danger";
 
 function ErrorIcon() {
@@ -34,7 +36,7 @@ function ErrorIcon() {
 }
 
 /**
- * Текстове поле з підписом. Підпис над полем, стани default, hover, focus, заповнене, помилка і disabled.
+ * Текстове поле з підписом. Підпис над полем, стани default, hover, focus, натискання, заповнене, помилка і disabled.
  * Помилка читається не лише кольором: є іконка й текст, зв'язаний з полем через `aria-describedby`;
  * перед текстом стоїть візуально прихований префікс (`errorPrefix`, за замовчуванням «Помилка:»).
  * Власний `id` поля йде в `<input>`/`<textarea>`, тож на нього можна вести посилання зі зведення помилок (`#id`);
