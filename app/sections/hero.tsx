@@ -12,7 +12,9 @@ import { SectionMarker } from "../components/SectionMarker";
 import { useLanguage } from "../i18n/LanguageProvider";
 
 export default function Hero() {
-  const { t } = useLanguage();
+  const { lang, t } = useLanguage();
+  // Українське ім'я запасним шрифтом ширше: на 1024 у великому розмірі воно не вміщається в один рядок.
+  const nameSize = lang === "uk" ? "xl:text-display" : "lg:text-display";
   const ref = useRef<HTMLElement>(null);
   useIntro(ref);
   useReveal(ref);
@@ -27,14 +29,14 @@ export default function Hero() {
           <span className="text-ink-muted">{t.hero.volume}</span>
         </div>
 
-        <h1 data-intro="heading" className="font-display text-display-sm lg:text-display">
+        <h1 data-intro="heading" className={`font-display text-display-sm ${nameSize}`}>
           <Words text={t.hero.name} />
         </h1>
         <div data-intro="text">
           <Divider />
         </div>
 
-        <div className="flex flex-col justify-between gap-10 pt-2 lg:flex-row lg:gap-10 xl:gap-20">
+        <div className="flex flex-col justify-between gap-10 pt-2 lg:flex-row lg:items-center lg:gap-10 xl:gap-20">
           <div className="flex max-w-201 flex-col items-start gap-6">
             <h2 data-intro="text" className="font-display text-heading">{t.hero.heading}</h2>
             <p data-intro="text" className="max-w-188 font-body text-body text-ink-muted">

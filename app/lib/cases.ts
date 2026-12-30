@@ -1,4 +1,4 @@
-import Markdoc, { type Node } from "@markdoc/markdoc";
+import Markdoc, { type Config, type Node } from "@markdoc/markdoc";
 import { createReader } from "@keystatic/core/reader";
 import { createGitHubReader } from "@keystatic/core/reader/github";
 import React, { type ReactNode } from "react";
@@ -24,6 +24,8 @@ export type CaseLanguageContent = {
   summary: string;
   coverAlt: string;
   body: ReactNode;
+  /** Мова тексту: якщо українського ще немає, показуємо англійський, як і для назви та опису. */
+  bodyLang: "en" | "uk";
 };
 
 export type CaseData = {
@@ -34,9 +36,28 @@ export type CaseData = {
   uk: CaseLanguageContent;
 };
 
+/** Чи складається абзац лише з жирного тексту: так у кейсах записано підзаголовки розділів. */
+function isSubheading(node: Node): boolean {
+  const inline = node.children.length === 1 && node.children[0].type === "inline" ? node.children[0].children : node.children;
+  return inline.length === 1 && inline[0].type === "strong";
+}
+
+// Абзаци-підзаголовки отримують клас, щоб мати більший відступ зверху (app/sections.css).
+const markdocConfig: Config = {
+  nodes: {
+    paragraph: {
+      ...Markdoc.nodes.paragraph,
+      transform(node, config) {
+        const attributes = isSubheading(node) ? { class: "case-subheading" } : {};
+        return new Markdoc.Tag("p", attributes, node.transformChildren(config));
+      },
+    },
+  },
+};
+
 // Keystatic тягне власну копію @markdoc/markdoc, тож типи вузла формально різні, хоча формат той самий.
 function render(node: unknown): ReactNode {
-  return Markdoc.renderers.react(Markdoc.transform(node as Node), React);
+  return Markdoc.renderers.react(Markdoc.transform(node as Node, markdocConfig), React);
 }
 
 /** Адреси опублікованих кейсів (без чернеток) — лише вони збираються як статичні сторінки. */
@@ -58,6 +79,7 @@ export async function getCase(slug: string): Promise<{ data: CaseData; preview: 
   if (!entry) return null;
   if (entry.draft && !canSeeDrafts) return null;
 
+  const hasUk = entry.contentUk.node.children.length > 0;
   const data: CaseData = {
     slug,
     draft: entry.draft,
@@ -67,12 +89,14 @@ export async function getCase(slug: string): Promise<{ data: CaseData; preview: 
       summary: entry.summary,
       coverAlt: entry.coverAlt,
       body: render(entry.content.node),
+      bodyLang: "en",
     },
     uk: {
       title: entry.titleUk || entry.title,
       summary: entry.summaryUk || entry.summary,
       coverAlt: entry.coverAltUk || entry.coverAlt,
-      body: render(entry.contentUk.node),
+      body: render(hasUk ? entry.contentUk.node : entry.content.node),
+      bodyLang: hasUk ? "uk" : "en",
     },
   };
   return { data, preview };

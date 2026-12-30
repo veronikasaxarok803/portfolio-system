@@ -17,6 +17,18 @@ const en = {
     draftMarker: "DRAFT",
     titleSuffix: "Veronika Haran",
   },
+  moreWork: {
+    marker: "WORK",
+    heading: "Other work",
+  },
+  notFoundPage: {
+    title: "Page not found — Veronika Haran",
+    marker: "ERROR",
+    heading: "Page not found",
+    text: "This address doesn't exist or the page has been moved.",
+    home: "Go to homepage",
+    work: "See my work",
+  },
   nav: {
     ariaLabel: "Main",
     menu: "Menu",
@@ -170,6 +182,18 @@ const uk: Dictionary = {
     marker: "КЕЙС",
     draftMarker: "ЧЕРНЕТКА",
     titleSuffix: "Вероніка Гаран",
+  },
+  moreWork: {
+    marker: "РОБОТИ",
+    heading: "Інші роботи",
+  },
+  notFoundPage: {
+    title: "Сторінку не знайдено — Вероніка Гаран",
+    marker: "ПОМИЛКА",
+    heading: "Сторінку не знайдено",
+    text: "Такої адреси немає або сторінку перенесли.",
+    home: "На головну",
+    work: "Подивитися роботи",
   },
   nav: {
     ariaLabel: "Головна навігація",

@@ -57,12 +57,30 @@
 }
 
 /* Текст кейсу з Keystatic (Markdoc): заголовки, абзаци, списки й картинки без класів */
-.case-body > * + * {
+/* Markdoc загортає весь текст в один <article>, тому відступи ставимо між його дітьми. */
+.case-body > article > * + * {
   margin-top: 16px;
 }
 
-.case-body h2 {
+/* Підзаголовок розділу: абзац, що складається лише з жирного тексту (клас ставить app/lib/cases.ts). */
+.case-body > article > * + .case-subheading {
   margin-top: 32px;
+}
+
+.case-body > article > .case-subheading + * {
+  margin-top: 8px;
+}
+
+.case-body li + li {
+  margin-top: 8px;
+}
+
+.case-body > article > * + h2,
+.case-body > article > * + h3 {
+  margin-top: 32px;
+}
+
+.case-body h2 {
   font-family: var(--font-space-grotesk), sans-serif;
   font-size: var(--text-heading);
   line-height: var(--text-heading--line-height);
@@ -71,7 +89,6 @@
 }
 
 .case-body h3 {
-  margin-top: 32px;
   font-family: var(--font-space-grotesk), sans-serif;
   font-size: var(--text-subheading);
   line-height: var(--text-subheading--line-height);

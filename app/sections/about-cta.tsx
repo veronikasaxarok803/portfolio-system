@@ -26,7 +26,7 @@ export default function AboutCta() {
           <p data-reveal="heading" className="max-w-201 font-display text-heading">
             <Words text={c.text} />
           </p>
-          <LinkButton data-reveal="text" size="lg" href="/contact" className="w-full justify-between! md:w-auto md:justify-center!">
+          <LinkButton data-reveal="text" size="lg" href="/#contact" className="w-full justify-between! md:w-auto md:justify-center!">
             {c.button}
           </LinkButton>
         </div>

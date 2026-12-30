@@ -45,7 +45,7 @@ export function LanguageProvider({ children }: { children: ReactNode }) {
   const pathname = usePathname();
   const page = (pathname ?? "/").replace(/\/+$/, "");
   const d = dictionaries[lang];
-  const title = page === "/about" ? d.titleAbout : page === "/contact" ? d.titleContact : d.title;
+  const title = page === "/about" ? d.titleAbout : page === "/contact" ? d.titleContact : page === "" ? d.title : null;
 
   useEffect(() => {
     document.documentElement.lang = lang;
@@ -60,8 +60,8 @@ export function LanguageProvider({ children }: { children: ReactNode }) {
 
   return (
     <LanguageContext.Provider value={value}>
-      {/* Сторінка кейсу ставить свій заголовок вкладки (назва кейсу), тому тут його не дублюємо. */}
-      {page.startsWith("/cases/") ? null : <title>{title}</title>}
+      {/* Сторінка кейсу й сторінка 404 ставлять свій заголовок вкладки, тому тут його не дублюємо. */}
+      {title ? <title>{title}</title> : null}
       {children}
     </LanguageContext.Provider>
   );
